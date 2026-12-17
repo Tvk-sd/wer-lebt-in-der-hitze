@@ -21,14 +21,19 @@ SRC = {
     "klima": "Klimamodell Berlin 2022, Klimaanalysekarten (SenStadt/GEO-NET, FITNAH 3D)",
     "lor": "LOR Planungsräume 01.01.2021 (Geoportal Berlin)",
     "rule": "3-30-300-Regel nach Konijnendijk (2022)",
+    "uga": "Umweltgerechtigkeit 2021/2022, Kernindikator Thermische Belastung, Umweltatlas (SenStadt, DL-DE-Zero-2.0)",
 }
 
+CANOPY_MARK = 30  # the 30 of the 3-30-300 rule: % canopy per Planungsraum
 
-def de(value):
-    """German number formatting: 6.34 -> '6,34', 755469 -> '755.469'."""
-    if isinstance(value, int):
+
+def de(value, decimals=None):
+    """German number formatting: 6.34 -> '6,34', 755469 -> '755.469'.
+    With `decimals`, fixed places: de(37.8, 2) -> '37,80'."""
+    if decimals is None and isinstance(value, int):
         return f"{value:,}".replace(",", ".")
-    return f"{value:,}".translate(str.maketrans(",.", ".,"))
+    spec = "," if decimals is None else f",.{decimals}f"
+    return format(value, spec).translate(str.maketrans(",.", ".,"))
 
 
 PET_HOT = 38.0  # threshold for "hottest LORs" in the inversion finding
@@ -200,7 +205,7 @@ def compute_stats(rows):
         highest = next(g for g in by_status if g["index"] == 1)
         pop_30plus = sum(
             r["ew"] or 0 for r in rows
-            if r.get("canopy_pct") is not None and r["canopy_pct"] >= 30
+            if r.get("canopy_pct") is not None and r["canopy_pct"] >= CANOPY_MARK
         )
         canopy = {
             "berlin_canopy_pct_mean": pop_weighted_mean(rows, "canopy_pct"),
