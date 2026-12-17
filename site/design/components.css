@@ -1,0 +1,444 @@
+/* Sonnenstand components. Tokens only: every colour, space, radius and face
+   comes from tokens.css. Type comes from the t-* classes in the markup. */
+
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.t-label,
+.t-label-sm {
+  text-transform: uppercase;
+}
+
+.ss-muted {
+  color: var(--ink-muted);
+}
+
+/* Panel and sky */
+
+.ss-panel {
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ss-sky {
+  --sun: 1; /* 1 or more; grows the sun from the bottom edge */
+  block-size: 200px;
+  background-color: var(--sky);
+  background-image: var(--gradient-sky);
+  background-repeat: no-repeat;
+  background-position: 45% 100%;
+  background-size: calc(100% * var(--sun)) calc(100% * var(--sun));
+}
+
+.ss-sky--short {
+  block-size: 96px;
+}
+
+@media (max-width: 640px) {
+  .ss-sky {
+    block-size: 120px;
+  }
+
+  .ss-sky--short {
+    block-size: 72px;
+  }
+}
+
+.ss-mark {
+  inline-size: 22px;
+  block-size: 14px;
+  flex: none;
+}
+
+/* Dots and keys */
+
+.ss-dot {
+  display: inline-block;
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+}
+
+.ss-dot--coral { background: var(--coral); }
+.ss-dot--amber { background: var(--amber); }
+.ss-dot--sky { background: var(--sky); }
+.ss-dot--scarlet { background: var(--scarlet); }
+
+.ss-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Stat with gauge */
+
+.ss-stat {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+.ss-stat-body {
+  flex: 1 1 auto;
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.ss-stat-body > * {
+  margin: 0;
+}
+
+.ss-gauge {
+  --value: 0;
+  --ref: 0;
+  position: relative;
+  flex: none;
+  inline-size: 8px;
+  block-size: 36px;
+  align-self: flex-end;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(var(--track), var(--track)) top / 100% calc((1 - var(--value)) * 100%) no-repeat,
+    var(--gradient-gauge);
+}
+
+.ss-gauge::after,
+.ss-gauge--ref::before {
+  content: "";
+  position: absolute;
+  inset-inline: -3px;
+  bottom: calc(var(--value) * 100%);
+  block-size: 2px;
+  translate: 0 50%;
+  background: var(--ink);
+}
+
+.ss-gauge--ref::before {
+  inset-inline: -2px;
+  bottom: calc(var(--ref) * 100%);
+  block-size: 1px;
+  background: var(--ink-muted);
+}
+
+/* Meter */
+
+.ss-meter {
+  --value: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  block-size: 50px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--track);
+  color: var(--ink);
+}
+
+.ss-meter::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: calc(var(--value) * 100%);
+  border-radius: inherit;
+  background: var(--gradient-meter);
+}
+
+.ss-meter > * {
+  position: relative;
+  margin: 0;
+}
+
+.ss-meter--sm {
+  block-size: 28px;
+  padding-inline: var(--space-3);
+}
+
+.ss-meter > .ss-meter-mark {
+  --at: 0;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--at) * 100%);
+  display: flex;
+  align-items: center;
+  padding-inline-start: var(--space-1);
+  border-inline-start: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+/* Controls */
+
+.ss-field {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.ss-field :is(input, select) {
+  min-block-size: 40px;
+  min-inline-size: 0;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel-raised);
+  color: var(--ink);
+}
+
+.ss-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 36px;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+
+.ss-chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.ss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 40px;
+  padding-inline: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ss-btn--primary {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.ss-btn--secondary {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+.ss-tabs {
+  display: flex;
+  gap: var(--space-5);
+  border-block-end: 1px solid var(--line);
+}
+
+.ss-tabs > :is(a, button) {
+  padding-block: var(--space-3);
+  border: 0;
+  border-block-end: 2px solid transparent;
+  margin-block-end: -1px;
+  background: none;
+  color: var(--ink-muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ss-tabs > [aria-current="page"],
+.ss-tabs > [aria-selected="true"] {
+  border-block-end-color: var(--ink);
+  color: var(--ink);
+}
+
+/* Table */
+
+.ss-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.ss-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: var(--space-3);
+  background: var(--panel-raised);
+  color: var(--ink);
+  font-weight: inherit;
+  text-align: start;
+  vertical-align: bottom;
+}
+
+.ss-table td {
+  padding: var(--space-3);
+  border-block-end: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.ss-table tbody tr:is(:hover, :focus-within) {
+  background: var(--panel-raised);
+}
+
+.ss-table .ss-num {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.ss-table th > button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.ss-table th[aria-sort="descending"] > button::after { content: "↓"; }
+.ss-table th[aria-sort="ascending"] > button::after { content: "↑"; }
+
+/* Sources */
+
+.ss-cite {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-muted);
+}
+
+.ss-sources {
+  color: var(--ink-muted);
+}
+
+.ss-sources > summary {
+  display: inline-flex;
+  gap: var(--space-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ss-sources > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ss-sources > summary::after { content: "+"; }
+.ss-sources[open] > summary::after { content: "×"; }
+
+.ss-sources > .ss-cite {
+  margin-block-start: var(--space-1);
+}
+
+/* Sheet, dialog, tooltip */
+
+.ss-sheet,
+.ss-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--panel-raised);
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.ss-sheet::backdrop,
+.ss-dialog::backdrop {
+  background: color-mix(in srgb, var(--frame) 60%, transparent);
+}
+
+.ss-sheet {
+  position: fixed;
+  inset: var(--space-3) var(--space-3) var(--space-3) auto;
+  margin: 0;
+  inline-size: min(480px, calc(100vw - 2 * var(--space-3)));
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+}
+
+.ss-sheet[open] {
+  animation: ss-sheet-in 200ms ease-out;
+}
+
+@keyframes ss-sheet-in {
+  from {
+    opacity: 0;
+    translate: var(--space-5) 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .ss-sheet {
+    inset: 0;
+    inline-size: 100%;
+    border-radius: 0;
+  }
+}
+
+.ss-dialog {
+  inline-size: min(720px, calc(100vw - 2 * var(--space-4)));
+  max-block-size: calc(100vh - 2 * var(--space-5));
+  padding: var(--space-6);
+}
+
+@media (max-width: 640px) {
+  .ss-dialog {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+.ss-tooltip {
+  position: fixed;
+  z-index: 10;
+  max-inline-size: 260px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--panel);
+  pointer-events: none;
+}
+
+/* On the frame */
+
+.ss-on-frame {
+  color: var(--on-frame-muted);
+}
+
+.ss-on-frame a {
+  color: var(--on-frame);
+}
+
+.ss-on-frame :focus-visible {
+  outline-color: var(--on-frame);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

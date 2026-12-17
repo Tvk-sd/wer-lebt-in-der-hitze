@@ -253,9 +253,10 @@
       "lor": "Geoportal Berlin / Lebensweltlich orientierte Räume (LOR) 01.01.2021, WFS lor_2021",
       "mss": "SenStadt / Monitoring Soziale Stadtentwicklung 2025, WFS mss_2025 (Datenstand 2024-12)",
       "heat": "SenStadt / Klimamodell Berlin: Klimaanalysekarten 2022, WFS ua_klimaanalyse_2022 (PET 14 Uhr, Lufttemperatur 4 Uhr; flächengewichtetes Mittel je LOR)",
-      "canopy": "SenStadt / Vegetationshöhen 2020 (Umweltatlas), 1×1m-Raster; Baumkronen = Vegetation ≥ 4 m, Anteil an der LOR-Gesamtfläche"
+      "canopy": "SenStadt / Vegetationshöhen 2020 (Umweltatlas), 1×1m-Raster; Baumkronen = Vegetation ≥ 4 m, Anteil an der LOR-Gesamtfläche",
+      "thermal": "SenStadt / Umweltgerechtigkeit 2021/2022 (Umweltatlas), WFS ua_umweltgerechtigkeit_2021, Kernindikator Thermische Belastung (Kategorie je Planungsraum, DL-DE-Zero-2.0)"
     },
     "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
-    "generated": "2026-06-15"
+    "generated": "2026-12-17"
   }
 }

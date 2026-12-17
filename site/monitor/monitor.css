@@ -1,0 +1,484 @@
+/* Hitzeviertel-Monitor: page layout only. Components live in
+   ../design/components.css, values in ../design/tokens.css. */
+
+html {
+  color-scheme: light;
+  background: var(--frame);
+}
+
+body {
+  margin: 0;
+  background: var(--frame);
+  color: var(--ink);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+:where(p, h1, h2, h3, ul) {
+  margin: 0;
+}
+
+.mon-vh {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page {
+  padding: var(--space-4);
+}
+
+.monitor {
+  max-inline-size: 1280px;
+  margin-inline: auto;
+}
+
+/* Header under the sky */
+
+.mon-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-6) 0;
+}
+
+.mon-brand {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.mon-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mon-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.mon-date {
+  display: grid;
+  justify-items: end;
+  gap: var(--space-1);
+}
+
+/* Summary */
+
+.mon-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5) var(--space-7);
+  padding: var(--space-5) var(--space-6);
+}
+
+.mon-hero {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.mon-hero-num {
+  margin-block: var(--space-3) var(--space-2);
+}
+
+.mon-hero-num > span {
+  margin-inline-start: var(--space-2);
+}
+
+.mon-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.mon-stats-note {
+  grid-column: 1 / -1;
+}
+
+.mon-stat {
+  align-items: stretch;
+}
+
+.mon-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-6);
+}
+
+.mon-notes > details[open] {
+  flex-basis: 100%;
+}
+
+.mon-srclist {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 65ch;
+  margin: var(--space-3) 0 0;
+}
+
+.mon-srclist dt {
+  color: var(--ink);
+}
+
+.mon-srclist dd {
+  margin: 0;
+}
+
+.mon-stat .ss-stat-body {
+  grid-template-rows: auto 1fr auto;
+}
+
+.mon-share,
+.mon-canopy {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.mon-def > summary {
+  cursor: pointer;
+}
+
+.mon-def > .mon-claims {
+  margin-block-start: var(--space-4);
+}
+
+.mon-def-sub {
+  margin-block-start: var(--space-4);
+}
+
+.mon-claims {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: 65ch;
+}
+
+.mon-claims > p {
+  text-wrap: pretty;
+}
+
+.mon-claims > p:not(:first-child) {
+  margin-block-start: var(--space-3);
+}
+
+/* The brief is a document people cite from: sources keep their case. */
+.mon-brief .ss-cite {
+  text-transform: none;
+}
+
+/* Tabs, filters, results */
+
+.mon-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+.mon-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.mon-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mon-empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+}
+
+.mon-table-wrap {
+  overflow: auto;
+  max-block-size: 70vh;
+  border-radius: var(--radius-md);
+}
+
+.mon-table-wrap th:first-child,
+.mon-table-wrap td:first-child {
+  min-inline-size: 190px;
+}
+
+.mon-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mon-sub,
+.mon-unit {
+  display: block;
+}
+
+.mon-unit {
+  text-transform: none;
+}
+
+/* Map */
+
+.mon-map {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.mon-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.mon-map-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.mon-map-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.mon-map-svg path {
+  stroke: var(--panel);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+}
+
+.mon-map-svg path:focus-visible {
+  outline: none;
+  stroke: var(--focus);
+  stroke-width: 2.5;
+}
+
+.mon-outlines path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.is-out { fill: var(--panel-raised); stroke: var(--line); background: var(--panel-raised); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.q-heat-1 { fill: var(--heat-1); background: var(--heat-1); }
+.q-heat-2 { fill: var(--heat-2); background: var(--heat-2); }
+.q-heat-3 { fill: var(--heat-3); background: var(--heat-3); }
+.q-heat-4 { fill: var(--heat-4); background: var(--heat-4); }
+.q-heat-5 { fill: var(--heat-5); background: var(--heat-5); }
+.q-canopy-1 { fill: var(--canopy-1); background: var(--canopy-1); }
+.q-canopy-2 { fill: var(--canopy-2); background: var(--canopy-2); }
+.q-canopy-3 { fill: var(--canopy-3); background: var(--canopy-3); }
+.q-canopy-4 { fill: var(--canopy-4); background: var(--canopy-4); }
+.q-canopy-5 { fill: var(--canopy-5); background: var(--canopy-5); }
+
+.mon-legend-box {
+  display: grid;
+  gap: var(--space-1);
+  align-content: start;
+}
+
+.mon-legend-list {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+  padding: 0;
+  list-style: none;
+}
+
+.mon-swatch {
+  flex: none;
+  inline-size: 20px;
+  block-size: 12px;
+  border-radius: var(--radius-sm);
+}
+
+.mon-swatch.is-hv {
+  border: 1.5px solid var(--ink);
+}
+
+.mon-tip-name {
+  font-weight: 500;
+}
+
+/* Profile sheet and brief */
+
+.mon-sheet-body {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+}
+
+.mon-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.mon-sheet-head > div,
+.mon-flag {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.mon-brief-btn {
+  justify-self: start;
+}
+
+.mon-sheet-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.mon-brief > article {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.mon-brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-3);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--line);
+}
+
+.mon-brief h3,
+.mon-brief-foot {
+  margin-block-start: var(--space-4);
+}
+
+.mon-copied:empty {
+  display: none;
+}
+
+/* Footer on the frame */
+
+.mon-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  max-inline-size: 1280px;
+  margin: var(--space-5) auto 0;
+  padding-inline: var(--space-2);
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding: var(--space-5);
+  }
+
+  .mon-summary {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, 2.6fr);
+  }
+
+  .mon-share,
+  .mon-notes {
+    grid-column: 1 / -1;
+  }
+
+  .mon-filters {
+    grid-template-columns: 220px 260px minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .mon-map-grid {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .mon-head {
+    padding: var(--space-4) var(--space-4) 0;
+  }
+
+  .mon-date {
+    justify-items: start;
+  }
+
+  .mon-summary {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .mon-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
+  }
+
+  .mon-work {
+    padding: 0 var(--space-4) var(--space-5);
+  }
+
+  .mon-sheet-body {
+    padding: var(--space-4);
+  }
+}
+
+/* Print: the brief only, black on white, sources kept. */
+
+@media print {
+  html,
+  body {
+    overflow: visible !important;
+    background: none;
+  }
+
+  body > :not(.mon-brief) {
+    display: none !important;
+  }
+
+  .mon-brief {
+    position: static;
+    inset: auto;
+    margin: 0;
+    padding: 0;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    overflow: visible;
+    border-radius: 0;
+    background: none;
+    color: black;
+  }
+
+  .mon-brief::backdrop {
+    background: none;
+  }
+
+  .mon-brief .ss-muted,
+  .mon-brief .ss-cite {
+    color: black;
+  }
+
+  .mon-brief-actions {
+    display: none;
+  }
+}

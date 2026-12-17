@@ -38,13 +38,14 @@ MSS_WFS = (
 OUT_DIR = Path(__file__).resolve().parent.parent / "site" / "data"
 HEAT_INTERIM = Path(__file__).resolve().parent.parent / "data" / "interim" / "heat_by_lor.json"
 CANOPY_INTERIM = Path(__file__).resolve().parent.parent / "data" / "interim" / "canopy_by_lor.json"
+THERMAL_INTERIM = Path(__file__).resolve().parent.parent / "data" / "interim" / "thermal_by_lor.json"
 
 MSS_UNASSIGNED = -9999  # official marker: Planungsraum ohne Zuordnung
 
 CSV_COLUMNS = [
     "plr_id", "plr_name", "bzr_name", "pgr_name", "bez_id", "bez_name",
     "ew", "mss_status_index", "mss_status_class", "mss_valid",
-    "pet14h", "t2m04h", "canopy_pct", "veg_pct",
+    "pet14h", "t2m04h", "canopy_pct", "veg_pct", "thermal_class",
 ]
 
 
@@ -74,21 +75,24 @@ def simplify_geometry(geom):
 
 
 def load_interim(path):
-    """Per-LOR metrics from a stage-1b script (heat_layer.py / canopy_layer.py)."""
+    """Per-LOR metrics from a stage-1b script (heat_layer.py / canopy_layer.py /
+    thermal_layer.py)."""
     if not path.exists():
         return {}
     return json.loads(path.read_text(encoding="utf-8"))["by_lor"]
 
 
-def join_features(lor_fc, mss_fc, heat_by_lor=None, canopy_by_lor=None):
-    """Join LOR boundary features with MSS rows on plr_id, plus heat metrics
-    (issue 03) when available.
+def join_features(lor_fc, mss_fc, heat_by_lor=None, canopy_by_lor=None,
+                  thermal_by_lor=None):
+    """Join LOR boundary features with MSS rows on plr_id, plus heat, canopy
+    and thermal-load metrics when available.
 
     Raises ValueError if any LOR has no MSS row (the join must be total —
     a partial join means the data vintages no longer match).
     """
     heat_by_lor = heat_by_lor or {}
     canopy_by_lor = canopy_by_lor or {}
+    thermal_by_lor = thermal_by_lor or {}
     mss_by_id = {f["properties"]["plr_id"]: f["properties"] for f in mss_fc["features"]}
     features = []
     missing = []
@@ -103,6 +107,7 @@ def join_features(lor_fc, mss_fc, heat_by_lor=None, canopy_by_lor=None):
         unassigned = si_n is None or int(si_n) == MSS_UNASSIGNED
         heat = heat_by_lor.get(lor["plr_id"], {})
         canopy = canopy_by_lor.get(lor["plr_id"], {})
+        thermal = thermal_by_lor.get(lor["plr_id"], {})
         features.append({
             "type": "Feature",
             "geometry": simplify_geometry(f["geometry"]),
@@ -121,6 +126,7 @@ def join_features(lor_fc, mss_fc, heat_by_lor=None, canopy_by_lor=None):
                 "t2m04h": heat.get("t2m04h"),
                 "canopy_pct": canopy.get("canopy_pct"),
                 "veg_pct": canopy.get("veg_pct"),
+                "thermal_class": thermal.get("thermal_class"),
             },
         })
     if missing:
@@ -135,6 +141,7 @@ def join_features(lor_fc, mss_fc, heat_by_lor=None, canopy_by_lor=None):
                 "mss": "SenStadt / Monitoring Soziale Stadtentwicklung 2025, WFS mss_2025 (Datenstand 2024-12)",
                 "heat": "SenStadt / Klimamodell Berlin: Klimaanalysekarten 2022, WFS ua_klimaanalyse_2022 (PET 14 Uhr, Lufttemperatur 4 Uhr; flächengewichtetes Mittel je LOR)",
                 "canopy": "SenStadt / Vegetationshöhen 2020 (Umweltatlas), 1×1m-Raster; Baumkronen = Vegetation ≥ 4 m, Anteil an der LOR-Gesamtfläche",
+                "thermal": "SenStadt / Umweltgerechtigkeit 2021/2022 (Umweltatlas), WFS ua_umweltgerechtigkeit_2021, Kernindikator Thermische Belastung (Kategorie je Planungsraum, DL-DE-Zero-2.0)",
             },
             "license": "Datenlizenz Deutschland – Namensnennung – Version 2.0",
             "generated": date.today().isoformat(),
@@ -168,7 +175,9 @@ def main():
     print(f"Heat metrics: {'loaded for ' + str(len(heat)) + ' LORs' if heat else 'not available (run heat_layer.py)'}")
     canopy = load_interim(CANOPY_INTERIM)
     print(f"Canopy metrics: {'loaded for ' + str(len(canopy)) + ' LORs' if canopy else 'not available (run canopy_layer.py)'}")
-    dataset = join_features(lor_fc, mss_fc, heat, canopy)
+    thermal = load_interim(THERMAL_INTERIM)
+    print(f"Thermal load: {'loaded for ' + str(len(thermal)) + ' LORs' if thermal else 'not available (run thermal_layer.py)'}")
+    dataset = join_features(lor_fc, mss_fc, heat, canopy, thermal)
     geojson_path, csv_path = write_outputs(dataset)
     size_mb = geojson_path.stat().st_size / 1e6
     print(f"Wrote {geojson_path} ({size_mb:.1f} MB) and {csv_path}")

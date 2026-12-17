@@ -1,0 +1,1632 @@
+{
+ "source": "Geoportal Berlin, WFS ua_umweltgerechtigkeit_2021 (Umweltgerechtigkeit 2021/2022, Kernindikator Thermische Belastung)",
+ "method": "published class per Planungsraum (gering/mittel/hoch), no geometry work; feature without Planungsraum key (uninhabited area) skipped",
+ "by_lor": {
+  "01100101": {
+   "thermal_class": "mittel"
+  },
+  "01100102": {
+   "thermal_class": "mittel"
+  },
+  "01100103": {
+   "thermal_class": "hoch"
+  },
+  "01100104": {
+   "thermal_class": "hoch"
+  },
+  "01100205": {
+   "thermal_class": "hoch"
+  },
+  "01100206": {
+   "thermal_class": "hoch"
+  },
+  "01100207": {
+   "thermal_class": "hoch"
+  },
+  "01100308": {
+   "thermal_class": "hoch"
+  },
+  "01100309": {
+   "thermal_class": "hoch"
+  },
+  "01100310": {
+   "thermal_class": "hoch"
+  },
+  "01100311": {
+   "thermal_class": "hoch"
+  },
+  "01100312": {
+   "thermal_class": "hoch"
+  },
+  "01100313": {
+   "thermal_class": "hoch"
+  },
+  "01100414": {
+   "thermal_class": "hoch"
+  },
+  "01100415": {
+   "thermal_class": "hoch"
+  },
+  "01100416": {
+   "thermal_class": "hoch"
+  },
+  "01200517": {
+   "thermal_class": "hoch"
+  },
+  "01200518": {
+   "thermal_class": "hoch"
+  },
+  "01200519": {
+   "thermal_class": "mittel"
+  },
+  "01200520": {
+   "thermal_class": "mittel"
+  },
+  "01200521": {
+   "thermal_class": "hoch"
+  },
+  "01200522": {
+   "thermal_class": "mittel"
+  },
+  "01200623": {
+   "thermal_class": "mittel"
+  },
+  "01200624": {
+   "thermal_class": "hoch"
+  },
+  "01200625": {
+   "thermal_class": "mittel"
+  },
+  "01200626": {
+   "thermal_class": "mittel"
+  },
+  "01200627": {
+   "thermal_class": "mittel"
+  },
+  "01200628": {
+   "thermal_class": "hoch"
+  },
+  "01200629": {
+   "thermal_class": "mittel"
+  },
+  "01300730": {
+   "thermal_class": "hoch"
+  },
+  "01300731": {
+   "thermal_class": "mittel"
+  },
+  "01300732": {
+   "thermal_class": "mittel"
+  },
+  "01300733": {
+   "thermal_class": "mittel"
+  },
+  "01300834": {
+   "thermal_class": "mittel"
+  },
+  "01300835": {
+   "thermal_class": "mittel"
+  },
+  "01300836": {
+   "thermal_class": "hoch"
+  },
+  "01400937": {
+   "thermal_class": "mittel"
+  },
+  "01400938": {
+   "thermal_class": "mittel"
+  },
+  "01400939": {
+   "thermal_class": "mittel"
+  },
+  "01400940": {
+   "thermal_class": "mittel"
+  },
+  "01400941": {
+   "thermal_class": "mittel"
+  },
+  "01400942": {
+   "thermal_class": "hoch"
+  },
+  "01401043": {
+   "thermal_class": "hoch"
+  },
+  "01401044": {
+   "thermal_class": "hoch"
+  },
+  "01401045": {
+   "thermal_class": "hoch"
+  },
+  "01401046": {
+   "thermal_class": "mittel"
+  },
+  "01401047": {
+   "thermal_class": "hoch"
+  },
+  "01401048": {
+   "thermal_class": "hoch"
+  },
+  "01401049": {
+   "thermal_class": "mittel"
+  },
+  "02100101": {
+   "thermal_class": "hoch"
+  },
+  "02100102": {
+   "thermal_class": "hoch"
+  },
+  "02100103": {
+   "thermal_class": "hoch"
+  },
+  "02100104": {
+   "thermal_class": "mittel"
+  },
+  "02100105": {
+   "thermal_class": "mittel"
+  },
+  "02100106": {
+   "thermal_class": "mittel"
+  },
+  "02200207": {
+   "thermal_class": "hoch"
+  },
+  "02200208": {
+   "thermal_class": "hoch"
+  },
+  "02200209": {
+   "thermal_class": "mittel"
+  },
+  "02200210": {
+   "thermal_class": "mittel"
+  },
+  "02200211": {
+   "thermal_class": "mittel"
+  },
+  "02200212": {
+   "thermal_class": "hoch"
+  },
+  "02200213": {
+   "thermal_class": "mittel"
+  },
+  "02300314": {
+   "thermal_class": "mittel"
+  },
+  "02300315": {
+   "thermal_class": "mittel"
+  },
+  "02300316": {
+   "thermal_class": "hoch"
+  },
+  "02300417": {
+   "thermal_class": "hoch"
+  },
+  "02300418": {
+   "thermal_class": "mittel"
+  },
+  "02300419": {
+   "thermal_class": "mittel"
+  },
+  "02400520": {
+   "thermal_class": "mittel"
+  },
+  "02400521": {
+   "thermal_class": "hoch"
+  },
+  "02400522": {
+   "thermal_class": "hoch"
+  },
+  "02400623": {
+   "thermal_class": "hoch"
+  },
+  "02400624": {
+   "thermal_class": "hoch"
+  },
+  "02400625": {
+   "thermal_class": "hoch"
+  },
+  "02500726": {
+   "thermal_class": "hoch"
+  },
+  "02500727": {
+   "thermal_class": "hoch"
+  },
+  "02500728": {
+   "thermal_class": "hoch"
+  },
+  "02500729": {
+   "thermal_class": "hoch"
+  },
+  "02500830": {
+   "thermal_class": "mittel"
+  },
+  "02500831": {
+   "thermal_class": "mittel"
+  },
+  "02500832": {
+   "thermal_class": "hoch"
+  },
+  "02500833": {
+   "thermal_class": "mittel"
+  },
+  "02500834": {
+   "thermal_class": "hoch"
+  },
+  "02500835": {
+   "thermal_class": "hoch"
+  },
+  "02500836": {
+   "thermal_class": "mittel"
+  },
+  "03100101": {
+   "thermal_class": "mittel"
+  },
+  "03100102": {
+   "thermal_class": "mittel"
+  },
+  "03100103": {
+   "thermal_class": "hoch"
+  },
+  "03200204": {
+   "thermal_class": "mittel"
+  },
+  "03200205": {
+   "thermal_class": "gering"
+  },
+  "03200206": {
+   "thermal_class": "mittel"
+  },
+  "03200207": {
+   "thermal_class": "mittel"
+  },
+  "03200308": {
+   "thermal_class": "mittel"
+  },
+  "03200309": {
+   "thermal_class": "mittel"
+  },
+  "03200310": {
+   "thermal_class": "mittel"
+  },
+  "03300411": {
+   "thermal_class": "hoch"
+  },
+  "03300412": {
+   "thermal_class": "gering"
+  },
+  "03300413": {
+   "thermal_class": "gering"
+  },
+  "03300514": {
+   "thermal_class": "gering"
+  },
+  "03300515": {
+   "thermal_class": "mittel"
+  },
+  "03300516": {
+   "thermal_class": "mittel"
+  },
+  "03300517": {
+   "thermal_class": "mittel"
+  },
+  "03400618": {
+   "thermal_class": "mittel"
+  },
+  "03400619": {
+   "thermal_class": "mittel"
+  },
+  "03400620": {
+   "thermal_class": "gering"
+  },
+  "03400721": {
+   "thermal_class": "mittel"
+  },
+  "03400722": {
+   "thermal_class": "mittel"
+  },
+  "03400723": {
+   "thermal_class": "hoch"
+  },
+  "03400724": {
+   "thermal_class": "mittel"
+  },
+  "03400725": {
+   "thermal_class": "mittel"
+  },
+  "03400826": {
+   "thermal_class": "mittel"
+  },
+  "03400827": {
+   "thermal_class": "mittel"
+  },
+  "03400828": {
+   "thermal_class": "mittel"
+  },
+  "03400829": {
+   "thermal_class": "hoch"
+  },
+  "03400830": {
+   "thermal_class": "mittel"
+  },
+  "03400831": {
+   "thermal_class": "hoch"
+  },
+  "03500932": {
+   "thermal_class": "mittel"
+  },
+  "03500933": {
+   "thermal_class": "mittel"
+  },
+  "03500934": {
+   "thermal_class": "hoch"
+  },
+  "03500935": {
+   "thermal_class": "mittel"
+  },
+  "03500936": {
+   "thermal_class": "mittel"
+  },
+  "03501037": {
+   "thermal_class": "hoch"
+  },
+  "03501038": {
+   "thermal_class": "mittel"
+  },
+  "03601139": {
+   "thermal_class": "mittel"
+  },
+  "03601140": {
+   "thermal_class": "hoch"
+  },
+  "03601141": {
+   "thermal_class": "mittel"
+  },
+  "03601142": {
+   "thermal_class": "hoch"
+  },
+  "03601243": {
+   "thermal_class": "mittel"
+  },
+  "03601244": {
+   "thermal_class": "hoch"
+  },
+  "03601245": {
+   "thermal_class": "hoch"
+  },
+  "03601346": {
+   "thermal_class": "mittel"
+  },
+  "03601347": {
+   "thermal_class": "hoch"
+  },
+  "03601348": {
+   "thermal_class": "hoch"
+  },
+  "03601449": {
+   "thermal_class": "mittel"
+  },
+  "03601450": {
+   "thermal_class": "mittel"
+  },
+  "03601451": {
+   "thermal_class": "hoch"
+  },
+  "03601452": {
+   "thermal_class": "mittel"
+  },
+  "03601453": {
+   "thermal_class": "hoch"
+  },
+  "03701554": {
+   "thermal_class": "hoch"
+  },
+  "03701555": {
+   "thermal_class": "hoch"
+  },
+  "03701556": {
+   "thermal_class": "hoch"
+  },
+  "03701657": {
+   "thermal_class": "mittel"
+  },
+  "03701658": {
+   "thermal_class": "hoch"
+  },
+  "03701659": {
+   "thermal_class": "hoch"
+  },
+  "03701660": {
+   "thermal_class": "hoch"
+  },
+  "04100101": {
+   "thermal_class": "mittel"
+  },
+  "04100102": {
+   "thermal_class": "mittel"
+  },
+  "04200203": {
+   "thermal_class": "mittel"
+  },
+  "04200204": {
+   "thermal_class": "gering"
+  },
+  "04200205": {
+   "thermal_class": "gering"
+  },
+  "04200206": {
+   "thermal_class": "gering"
+  },
+  "04200207": {
+   "thermal_class": "gering"
+  },
+  "04200308": {
+   "thermal_class": "mittel"
+  },
+  "04200309": {
+   "thermal_class": "mittel"
+  },
+  "04200310": {
+   "thermal_class": "mittel"
+  },
+  "04200311": {
+   "thermal_class": "hoch"
+  },
+  "04300412": {
+   "thermal_class": "mittel"
+  },
+  "04300413": {
+   "thermal_class": "mittel"
+  },
+  "04300414": {
+   "thermal_class": "hoch"
+  },
+  "04300415": {
+   "thermal_class": "mittel"
+  },
+  "04300416": {
+   "thermal_class": "hoch"
+  },
+  "04300517": {
+   "thermal_class": "mittel"
+  },
+  "04300518": {
+   "thermal_class": "hoch"
+  },
+  "04300619": {
+   "thermal_class": "hoch"
+  },
+  "04300620": {
+   "thermal_class": "hoch"
+  },
+  "04300621": {
+   "thermal_class": "hoch"
+  },
+  "04300622": {
+   "thermal_class": "hoch"
+  },
+  "04300623": {
+   "thermal_class": "hoch"
+  },
+  "04300624": {
+   "thermal_class": "hoch"
+  },
+  "04400725": {
+   "thermal_class": "gering"
+  },
+  "04400726": {
+   "thermal_class": "gering"
+  },
+  "04400727": {
+   "thermal_class": "mittel"
+  },
+  "04400728": {
+   "thermal_class": "gering"
+  },
+  "04400729": {
+   "thermal_class": "gering"
+  },
+  "04400830": {
+   "thermal_class": "mittel"
+  },
+  "04400831": {
+   "thermal_class": "gering"
+  },
+  "04400832": {
+   "thermal_class": "mittel"
+  },
+  "04400833": {
+   "thermal_class": "mittel"
+  },
+  "04400834": {
+   "thermal_class": "mittel"
+  },
+  "04400835": {
+   "thermal_class": "mittel"
+  },
+  "04500936": {
+   "thermal_class": "hoch"
+  },
+  "04500937": {
+   "thermal_class": "mittel"
+  },
+  "04500938": {
+   "thermal_class": "mittel"
+  },
+  "04500939": {
+   "thermal_class": "mittel"
+  },
+  "04501040": {
+   "thermal_class": "mittel"
+  },
+  "04501041": {
+   "thermal_class": "hoch"
+  },
+  "04501042": {
+   "thermal_class": "hoch"
+  },
+  "04501043": {
+   "thermal_class": "mittel"
+  },
+  "04501044": {
+   "thermal_class": "mittel"
+  },
+  "04501045": {
+   "thermal_class": "mittel"
+  },
+  "04501146": {
+   "thermal_class": "hoch"
+  },
+  "04501147": {
+   "thermal_class": "hoch"
+  },
+  "04501148": {
+   "thermal_class": "mittel"
+  },
+  "04501149": {
+   "thermal_class": "mittel"
+  },
+  "04501150": {
+   "thermal_class": "mittel"
+  },
+  "04501151": {
+   "thermal_class": "mittel"
+  },
+  "04501152": {
+   "thermal_class": "mittel"
+  },
+  "04501153": {
+   "thermal_class": "mittel"
+  },
+  "05100101": {
+   "thermal_class": "gering"
+  },
+  "05100102": {
+   "thermal_class": "mittel"
+  },
+  "05100103": {
+   "thermal_class": "hoch"
+  },
+  "05100104": {
+   "thermal_class": "mittel"
+  },
+  "05100105": {
+   "thermal_class": "mittel"
+  },
+  "05100206": {
+   "thermal_class": "gering"
+  },
+  "05100207": {
+   "thermal_class": "gering"
+  },
+  "05100208": {
+   "thermal_class": "mittel"
+  },
+  "05100209": {
+   "thermal_class": "mittel"
+  },
+  "05100210": {
+   "thermal_class": "mittel"
+  },
+  "05100211": {
+   "thermal_class": "mittel"
+  },
+  "05100312": {
+   "thermal_class": "mittel"
+  },
+  "05100313": {
+   "thermal_class": "mittel"
+  },
+  "05100314": {
+   "thermal_class": "mittel"
+  },
+  "05100315": {
+   "thermal_class": "mittel"
+  },
+  "05100316": {
+   "thermal_class": "mittel"
+  },
+  "05100317": {
+   "thermal_class": "hoch"
+  },
+  "05200418": {
+   "thermal_class": "gering"
+  },
+  "05200419": {
+   "thermal_class": "mittel"
+  },
+  "05200420": {
+   "thermal_class": "hoch"
+  },
+  "05200421": {
+   "thermal_class": "hoch"
+  },
+  "05200422": {
+   "thermal_class": "hoch"
+  },
+  "05200423": {
+   "thermal_class": "mittel"
+  },
+  "05200524": {
+   "thermal_class": "gering"
+  },
+  "05200525": {
+   "thermal_class": "mittel"
+  },
+  "05200526": {
+   "thermal_class": "mittel"
+  },
+  "05200527": {
+   "thermal_class": "hoch"
+  },
+  "05200528": {
+   "thermal_class": "mittel"
+  },
+  "05200629": {
+   "thermal_class": "hoch"
+  },
+  "05200630": {
+   "thermal_class": "mittel"
+  },
+  "05200631": {
+   "thermal_class": "mittel"
+  },
+  "05200632": {
+   "thermal_class": "mittel"
+  },
+  "05200633": {
+   "thermal_class": "mittel"
+  },
+  "05200634": {
+   "thermal_class": "gering"
+  },
+  "05300735": {
+   "thermal_class": "mittel"
+  },
+  "05300736": {
+   "thermal_class": "mittel"
+  },
+  "05300737": {
+   "thermal_class": "mittel"
+  },
+  "05300838": {
+   "thermal_class": "mittel"
+  },
+  "05300839": {
+   "thermal_class": "gering"
+  },
+  "05300840": {
+   "thermal_class": "hoch"
+  },
+  "05300841": {
+   "thermal_class": "hoch"
+  },
+  "05400942": {
+   "thermal_class": "gering"
+  },
+  "05400943": {
+   "thermal_class": "mittel"
+  },
+  "05400944": {
+   "thermal_class": "gering"
+  },
+  "05400945": {
+   "thermal_class": "gering"
+  },
+  "06100101": {
+   "thermal_class": "mittel"
+  },
+  "06100102": {
+   "thermal_class": "mittel"
+  },
+  "06100103": {
+   "thermal_class": "mittel"
+  },
+  "06100204": {
+   "thermal_class": "mittel"
+  },
+  "06100205": {
+   "thermal_class": "mittel"
+  },
+  "06100206": {
+   "thermal_class": "mittel"
+  },
+  "06100207": {
+   "thermal_class": "mittel"
+  },
+  "06100208": {
+   "thermal_class": "mittel"
+  },
+  "06100209": {
+   "thermal_class": "mittel"
+  },
+  "06100210": {
+   "thermal_class": "mittel"
+  },
+  "06200311": {
+   "thermal_class": "mittel"
+  },
+  "06200312": {
+   "thermal_class": "gering"
+  },
+  "06200313": {
+   "thermal_class": "mittel"
+  },
+  "06200314": {
+   "thermal_class": "mittel"
+  },
+  "06200315": {
+   "thermal_class": "mittel"
+  },
+  "06200316": {
+   "thermal_class": "mittel"
+  },
+  "06200317": {
+   "thermal_class": "gering"
+  },
+  "06200418": {
+   "thermal_class": "mittel"
+  },
+  "06200419": {
+   "thermal_class": "mittel"
+  },
+  "06200420": {
+   "thermal_class": "mittel"
+  },
+  "06200421": {
+   "thermal_class": "mittel"
+  },
+  "06200422": {
+   "thermal_class": "mittel"
+  },
+  "06200423": {
+   "thermal_class": "mittel"
+  },
+  "06300524": {
+   "thermal_class": "mittel"
+  },
+  "06300525": {
+   "thermal_class": "mittel"
+  },
+  "06300526": {
+   "thermal_class": "mittel"
+  },
+  "06300527": {
+   "thermal_class": "mittel"
+  },
+  "06300528": {
+   "thermal_class": "gering"
+  },
+  "06300629": {
+   "thermal_class": "mittel"
+  },
+  "06300630": {
+   "thermal_class": "mittel"
+  },
+  "06300631": {
+   "thermal_class": "mittel"
+  },
+  "06300632": {
+   "thermal_class": "mittel"
+  },
+  "06300633": {
+   "thermal_class": "mittel"
+  },
+  "06300634": {
+   "thermal_class": "gering"
+  },
+  "06400735": {
+   "thermal_class": "gering"
+  },
+  "06400736": {
+   "thermal_class": "mittel"
+  },
+  "06400737": {
+   "thermal_class": "gering"
+  },
+  "06400838": {
+   "thermal_class": "gering"
+  },
+  "06400839": {
+   "thermal_class": "gering"
+  },
+  "06400840": {
+   "thermal_class": "gering"
+  },
+  "06400841": {
+   "thermal_class": "mittel"
+  },
+  "06400842": {
+   "thermal_class": "gering"
+  },
+  "06400843": {
+   "thermal_class": "mittel"
+  },
+  "06400844": {
+   "thermal_class": "gering"
+  },
+  "07100101": {
+   "thermal_class": "hoch"
+  },
+  "07100102": {
+   "thermal_class": "mittel"
+  },
+  "07100103": {
+   "thermal_class": "hoch"
+  },
+  "07100204": {
+   "thermal_class": "mittel"
+  },
+  "07100205": {
+   "thermal_class": "mittel"
+  },
+  "07100206": {
+   "thermal_class": "mittel"
+  },
+  "07200307": {
+   "thermal_class": "mittel"
+  },
+  "07200308": {
+   "thermal_class": "mittel"
+  },
+  "07200409": {
+   "thermal_class": "hoch"
+  },
+  "07200410": {
+   "thermal_class": "hoch"
+  },
+  "07200411": {
+   "thermal_class": "hoch"
+  },
+  "07200412": {
+   "thermal_class": "hoch"
+  },
+  "07200413": {
+   "thermal_class": "hoch"
+  },
+  "07200414": {
+   "thermal_class": "mittel"
+  },
+  "07300515": {
+   "thermal_class": "mittel"
+  },
+  "07300516": {
+   "thermal_class": "mittel"
+  },
+  "07300517": {
+   "thermal_class": "mittel"
+  },
+  "07300618": {
+   "thermal_class": "mittel"
+  },
+  "07300619": {
+   "thermal_class": "mittel"
+  },
+  "07400720": {
+   "thermal_class": "mittel"
+  },
+  "07400721": {
+   "thermal_class": "hoch"
+  },
+  "07400822": {
+   "thermal_class": "hoch"
+  },
+  "07400823": {
+   "thermal_class": "mittel"
+  },
+  "07400824": {
+   "thermal_class": "mittel"
+  },
+  "07400825": {
+   "thermal_class": "mittel"
+  },
+  "07400826": {
+   "thermal_class": "mittel"
+  },
+  "07400927": {
+   "thermal_class": "mittel"
+  },
+  "07400928": {
+   "thermal_class": "mittel"
+  },
+  "07501029": {
+   "thermal_class": "hoch"
+  },
+  "07501030": {
+   "thermal_class": "mittel"
+  },
+  "07501031": {
+   "thermal_class": "mittel"
+  },
+  "07501032": {
+   "thermal_class": "mittel"
+  },
+  "07501133": {
+   "thermal_class": "hoch"
+  },
+  "07501134": {
+   "thermal_class": "mittel"
+  },
+  "07501135": {
+   "thermal_class": "mittel"
+  },
+  "07601236": {
+   "thermal_class": "mittel"
+  },
+  "07601237": {
+   "thermal_class": "mittel"
+  },
+  "07601238": {
+   "thermal_class": "hoch"
+  },
+  "07601339": {
+   "thermal_class": "mittel"
+  },
+  "07601340": {
+   "thermal_class": "mittel"
+  },
+  "07601341": {
+   "thermal_class": "mittel"
+  },
+  "07601442": {
+   "thermal_class": "gering"
+  },
+  "07601443": {
+   "thermal_class": "mittel"
+  },
+  "07601544": {
+   "thermal_class": "mittel"
+  },
+  "07601545": {
+   "thermal_class": "mittel"
+  },
+  "07601546": {
+   "thermal_class": "gering"
+  },
+  "07601547": {
+   "thermal_class": "gering"
+  },
+  "07601548": {
+   "thermal_class": "gering"
+  },
+  "08100101": {
+   "thermal_class": "mittel"
+  },
+  "08100102": {
+   "thermal_class": "mittel"
+  },
+  "08100103": {
+   "thermal_class": "mittel"
+  },
+  "08100104": {
+   "thermal_class": "mittel"
+  },
+  "08100105": {
+   "thermal_class": "mittel"
+  },
+  "08100206": {
+   "thermal_class": "hoch"
+  },
+  "08100207": {
+   "thermal_class": "mittel"
+  },
+  "08100208": {
+   "thermal_class": "mittel"
+  },
+  "08100209": {
+   "thermal_class": "hoch"
+  },
+  "08100310": {
+   "thermal_class": "mittel"
+  },
+  "08100311": {
+   "thermal_class": "mittel"
+  },
+  "08100312": {
+   "thermal_class": "mittel"
+  },
+  "08100313": {
+   "thermal_class": "mittel"
+  },
+  "08100314": {
+   "thermal_class": "hoch"
+  },
+  "08100415": {
+   "thermal_class": "hoch"
+  },
+  "08100416": {
+   "thermal_class": "mittel"
+  },
+  "08100417": {
+   "thermal_class": "mittel"
+  },
+  "08100418": {
+   "thermal_class": "mittel"
+  },
+  "08100419": {
+   "thermal_class": "mittel"
+  },
+  "08100520": {
+   "thermal_class": "mittel"
+  },
+  "08100521": {
+   "thermal_class": "hoch"
+  },
+  "08200622": {
+   "thermal_class": "hoch"
+  },
+  "08200623": {
+   "thermal_class": "mittel"
+  },
+  "08200624": {
+   "thermal_class": "hoch"
+  },
+  "08200725": {
+   "thermal_class": "mittel"
+  },
+  "08200726": {
+   "thermal_class": "mittel"
+  },
+  "08200727": {
+   "thermal_class": "mittel"
+  },
+  "08200728": {
+   "thermal_class": "mittel"
+  },
+  "08200729": {
+   "thermal_class": "gering"
+  },
+  "08200730": {
+   "thermal_class": "gering"
+  },
+  "08200831": {
+   "thermal_class": "mittel"
+  },
+  "08200832": {
+   "thermal_class": "mittel"
+  },
+  "08200833": {
+   "thermal_class": "mittel"
+  },
+  "08300934": {
+   "thermal_class": "mittel"
+  },
+  "08300935": {
+   "thermal_class": "mittel"
+  },
+  "08301036": {
+   "thermal_class": "mittel"
+  },
+  "08301037": {
+   "thermal_class": "mittel"
+  },
+  "08401138": {
+   "thermal_class": "mittel"
+  },
+  "08401139": {
+   "thermal_class": "mittel"
+  },
+  "08401140": {
+   "thermal_class": "mittel"
+  },
+  "08401241": {
+   "thermal_class": "mittel"
+  },
+  "08401242": {
+   "thermal_class": "mittel"
+  },
+  "08401243": {
+   "thermal_class": "mittel"
+  },
+  "08401244": {
+   "thermal_class": "mittel"
+  },
+  "08401245": {
+   "thermal_class": "hoch"
+  },
+  "08401246": {
+   "thermal_class": "gering"
+  },
+  "09100101": {
+   "thermal_class": "mittel"
+  },
+  "09100202": {
+   "thermal_class": "mittel"
+  },
+  "09100203": {
+   "thermal_class": "mittel"
+  },
+  "09100304": {
+   "thermal_class": "mittel"
+  },
+  "09100305": {
+   "thermal_class": "mittel"
+  },
+  "09100306": {
+   "thermal_class": "gering"
+  },
+  "09100407": {
+   "thermal_class": "mittel"
+  },
+  "09100408": {
+   "thermal_class": "mittel"
+  },
+  "09100409": {
+   "thermal_class": "mittel"
+  },
+  "09200510": {
+   "thermal_class": "hoch"
+  },
+  "09200511": {
+   "thermal_class": "hoch"
+  },
+  "09200512": {
+   "thermal_class": "mittel"
+  },
+  "09200613": {
+   "thermal_class": "hoch"
+  },
+  "09200614": {
+   "thermal_class": "mittel"
+  },
+  "09200715": {
+   "thermal_class": "hoch"
+  },
+  "09200716": {
+   "thermal_class": "mittel"
+  },
+  "09200717": {
+   "thermal_class": "mittel"
+  },
+  "09200818": {
+   "thermal_class": "mittel"
+  },
+  "09200819": {
+   "thermal_class": "hoch"
+  },
+  "09300920": {
+   "thermal_class": "gering"
+  },
+  "09300921": {
+   "thermal_class": "gering"
+  },
+  "09300922": {
+   "thermal_class": "hoch"
+  },
+  "09300923": {
+   "thermal_class": "mittel"
+  },
+  "09301024": {
+   "thermal_class": "mittel"
+  },
+  "09301025": {
+   "thermal_class": "gering"
+  },
+  "09301126": {
+   "thermal_class": "gering"
+  },
+  "09301227": {
+   "thermal_class": "gering"
+  },
+  "09301228": {
+   "thermal_class": "gering"
+  },
+  "09401329": {
+   "thermal_class": "mittel"
+  },
+  "09401330": {
+   "thermal_class": "gering"
+  },
+  "09401431": {
+   "thermal_class": "hoch"
+  },
+  "09401432": {
+   "thermal_class": "gering"
+  },
+  "09401433": {
+   "thermal_class": "mittel"
+  },
+  "09401534": {
+   "thermal_class": "hoch"
+  },
+  "09401635": {
+   "thermal_class": "gering"
+  },
+  "09501736": {
+   "thermal_class": "mittel"
+  },
+  "09501737": {
+   "thermal_class": "mittel"
+  },
+  "09501838": {
+   "thermal_class": "gering"
+  },
+  "09501939": {
+   "thermal_class": "mittel"
+  },
+  "09501940": {
+   "thermal_class": "hoch"
+  },
+  "09501941": {
+   "thermal_class": "mittel"
+  },
+  "09502042": {
+   "thermal_class": "mittel"
+  },
+  "09502043": {
+   "thermal_class": "mittel"
+  },
+  "10100101": {
+   "thermal_class": "hoch"
+  },
+  "10100102": {
+   "thermal_class": "hoch"
+  },
+  "10100103": {
+   "thermal_class": "hoch"
+  },
+  "10100104": {
+   "thermal_class": "hoch"
+  },
+  "10100205": {
+   "thermal_class": "hoch"
+  },
+  "10100206": {
+   "thermal_class": "hoch"
+  },
+  "10100207": {
+   "thermal_class": "hoch"
+  },
+  "10100208": {
+   "thermal_class": "hoch"
+  },
+  "10100209": {
+   "thermal_class": "mittel"
+  },
+  "10100210": {
+   "thermal_class": "hoch"
+  },
+  "10100311": {
+   "thermal_class": "hoch"
+  },
+  "10100312": {
+   "thermal_class": "hoch"
+  },
+  "10100313": {
+   "thermal_class": "mittel"
+  },
+  "10100314": {
+   "thermal_class": "hoch"
+  },
+  "10100315": {
+   "thermal_class": "hoch"
+  },
+  "10100316": {
+   "thermal_class": "hoch"
+  },
+  "10200417": {
+   "thermal_class": "hoch"
+  },
+  "10200418": {
+   "thermal_class": "hoch"
+  },
+  "10200419": {
+   "thermal_class": "hoch"
+  },
+  "10200420": {
+   "thermal_class": "hoch"
+  },
+  "10200421": {
+   "thermal_class": "hoch"
+  },
+  "10200422": {
+   "thermal_class": "hoch"
+  },
+  "10200423": {
+   "thermal_class": "hoch"
+  },
+  "10200524": {
+   "thermal_class": "hoch"
+  },
+  "10200525": {
+   "thermal_class": "hoch"
+  },
+  "10200526": {
+   "thermal_class": "hoch"
+  },
+  "10200627": {
+   "thermal_class": "hoch"
+  },
+  "10200628": {
+   "thermal_class": "hoch"
+  },
+  "10200629": {
+   "thermal_class": "hoch"
+  },
+  "10200630": {
+   "thermal_class": "hoch"
+  },
+  "10300731": {
+   "thermal_class": "gering"
+  },
+  "10300732": {
+   "thermal_class": "mittel"
+  },
+  "10300733": {
+   "thermal_class": "mittel"
+  },
+  "10300734": {
+   "thermal_class": "gering"
+  },
+  "10400835": {
+   "thermal_class": "gering"
+  },
+  "10400836": {
+   "thermal_class": "mittel"
+  },
+  "10400837": {
+   "thermal_class": "gering"
+  },
+  "10400938": {
+   "thermal_class": "gering"
+  },
+  "10400939": {
+   "thermal_class": "mittel"
+  },
+  "10400940": {
+   "thermal_class": "gering"
+  },
+  "10400941": {
+   "thermal_class": "gering"
+  },
+  "11100101": {
+   "thermal_class": "mittel"
+  },
+  "11100102": {
+   "thermal_class": "mittel"
+  },
+  "11100203": {
+   "thermal_class": "mittel"
+  },
+  "11100204": {
+   "thermal_class": "hoch"
+  },
+  "11100205": {
+   "thermal_class": "hoch"
+  },
+  "11100206": {
+   "thermal_class": "hoch"
+  },
+  "11100307": {
+   "thermal_class": "hoch"
+  },
+  "11100308": {
+   "thermal_class": "hoch"
+  },
+  "11100309": {
+   "thermal_class": "mittel"
+  },
+  "11200410": {
+   "thermal_class": "mittel"
+  },
+  "11200411": {
+   "thermal_class": "hoch"
+  },
+  "11200512": {
+   "thermal_class": "mittel"
+  },
+  "11200513": {
+   "thermal_class": "mittel"
+  },
+  "11200514": {
+   "thermal_class": "hoch"
+  },
+  "11200515": {
+   "thermal_class": "hoch"
+  },
+  "11300616": {
+   "thermal_class": "mittel"
+  },
+  "11300617": {
+   "thermal_class": "mittel"
+  },
+  "11300618": {
+   "thermal_class": "mittel"
+  },
+  "11300619": {
+   "thermal_class": "mittel"
+  },
+  "11300620": {
+   "thermal_class": "mittel"
+  },
+  "11300721": {
+   "thermal_class": "hoch"
+  },
+  "11300722": {
+   "thermal_class": "mittel"
+  },
+  "11300723": {
+   "thermal_class": "hoch"
+  },
+  "11300724": {
+   "thermal_class": "hoch"
+  },
+  "11300725": {
+   "thermal_class": "mittel"
+  },
+  "11300826": {
+   "thermal_class": "hoch"
+  },
+  "11400927": {
+   "thermal_class": "hoch"
+  },
+  "11400928": {
+   "thermal_class": "hoch"
+  },
+  "11400929": {
+   "thermal_class": "mittel"
+  },
+  "11400930": {
+   "thermal_class": "mittel"
+  },
+  "11400931": {
+   "thermal_class": "hoch"
+  },
+  "11401032": {
+   "thermal_class": "mittel"
+  },
+  "11401033": {
+   "thermal_class": "mittel"
+  },
+  "11401034": {
+   "thermal_class": "mittel"
+  },
+  "11401135": {
+   "thermal_class": "mittel"
+  },
+  "11401136": {
+   "thermal_class": "mittel"
+  },
+  "11401137": {
+   "thermal_class": "mittel"
+  },
+  "11501238": {
+   "thermal_class": "hoch"
+  },
+  "11501339": {
+   "thermal_class": "mittel"
+  },
+  "11501340": {
+   "thermal_class": "mittel"
+  },
+  "11501341": {
+   "thermal_class": "mittel"
+  },
+  "12100101": {
+   "thermal_class": "mittel"
+  },
+  "12100102": {
+   "thermal_class": "mittel"
+  },
+  "12100103": {
+   "thermal_class": "mittel"
+  },
+  "12100204": {
+   "thermal_class": "mittel"
+  },
+  "12100205": {
+   "thermal_class": "hoch"
+  },
+  "12100206": {
+   "thermal_class": "mittel"
+  },
+  "12200307": {
+   "thermal_class": "hoch"
+  },
+  "12200308": {
+   "thermal_class": "mittel"
+  },
+  "12200309": {
+   "thermal_class": "mittel"
+  },
+  "12200310": {
+   "thermal_class": "mittel"
+  },
+  "12200411": {
+   "thermal_class": "mittel"
+  },
+  "12200412": {
+   "thermal_class": "mittel"
+  },
+  "12200413": {
+   "thermal_class": "mittel"
+  },
+  "12200414": {
+   "thermal_class": "gering"
+  },
+  "12200515": {
+   "thermal_class": "hoch"
+  },
+  "12400616": {
+   "thermal_class": "gering"
+  },
+  "12400617": {
+   "thermal_class": "gering"
+  },
+  "12400618": {
+   "thermal_class": "gering"
+  },
+  "12400619": {
+   "thermal_class": "gering"
+  },
+  "12400720": {
+   "thermal_class": "gering"
+  },
+  "12400721": {
+   "thermal_class": "gering"
+  },
+  "12400722": {
+   "thermal_class": "gering"
+  },
+  "12400723": {
+   "thermal_class": "gering"
+  },
+  "12500824": {
+   "thermal_class": "mittel"
+  },
+  "12500825": {
+   "thermal_class": "hoch"
+  },
+  "12500926": {
+   "thermal_class": "mittel"
+  },
+  "12500927": {
+   "thermal_class": "mittel"
+  },
+  "12500928": {
+   "thermal_class": "gering"
+  },
+  "12500929": {
+   "thermal_class": "gering"
+  },
+  "12500930": {
+   "thermal_class": "mittel"
+  },
+  "12601031": {
+   "thermal_class": "hoch"
+  },
+  "12601032": {
+   "thermal_class": "mittel"
+  },
+  "12601133": {
+   "thermal_class": "mittel"
+  },
+  "12601134": {
+   "thermal_class": "mittel"
+  },
+  "12601235": {
+   "thermal_class": "mittel"
+  },
+  "12601236": {
+   "thermal_class": "mittel"
+  }
+ }
+}

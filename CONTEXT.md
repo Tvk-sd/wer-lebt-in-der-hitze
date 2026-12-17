@@ -32,7 +32,19 @@ Domain glossary for this repo. Use these terms exactly as defined — in code, i
 
 **3-30-300-Regel** — Konijnendijk (2022), Journal of Forestry Research: 3 visible trees, 30% canopy, green space within 300 m. The study uses the **30** component as its external benchmark. Cite the primary reference, not secondary articles.
 
-**Kühle Insel / cooling island** — BaumEntscheid commitment (1,000 cooling islands, ~300k trees). Chapter two — the **Cooling Island Finder** — answers where they should go. In chapter one it appears only as the closing question.
+**Kühle Insel / Kühlinsel / cooling island** — BaumEntscheid commitment (1,000 cooling islands, ~300k trees). Legal definition in § 2 Nr. 6 KAnGBln: a public micro-site of 30 m² to 0.3 ha, at least 80 % fully unsealed, with high green volume that gives enough shade, and seating. Chapter two — the **Cooling Island Finder** — answers where they should go. In chapter one it appears only as the closing question.
+
+## Policy frame (Hitzeviertel-Monitor)
+
+**KAnGBln** — Berliner Klimaanpassungsgesetz of 7 November 2025 (GVBl. Berlin 2025 S. 542), in force since 21 November 2025. The law the monitor reads the dataset against. Cite the gazette, not press coverage.
+
+**Hitzeviertel** — legal term of § 2 Nr. 4 KAnGBln: *at least* the Planungsräume that the Umweltgerechtigkeitsatlas 2021/22 rates as thermally highly burdened. The only place where "Viertel" is allowed; it always means whole Planungsräume. § 3 obliges the Senate to designate them by decision within one year.
+
+**rekonstruiert, nicht amtlich / reconstructed** — the monitor's Hitzeviertel flag is derived by us from the open Umweltgerechtigkeit layer (`thermal_class == "hoch"`, 170 Planungsräume), not taken from the Senate's designation, which is not available as open data. Every surface that shows the flag carries this label. `monitor.json` states it as `hitzeviertel.origin = "reconstructed"`. Never write "die 170 Hitzeviertel des Senats".
+
+**Thermische Belastung (`thermal_class`)** — Kernindikator of the Umweltgerechtigkeitsatlas 2021/2022 per Planungsraum: `gering`, `mittel`, `hoch`. A classification by SenStadt, joined as is (`pipeline/thermal_layer.py`). It is a different product from the Klimamodell values `pet14h`/`t2m04h`: do not explain one with the other.
+
+**Erste Welle / first wave** — § 5 Abs. 2 KAnGBln: Hitzeviertel with status "sehr niedrig bis niedrig" in the MSS **2023** Gesamtindex are redesigned first. The dataset carries MSS **2025**, so any count of first-wave areas from it is an approximation and says so.
 
 ## Editorial & methodology vocabulary
 
@@ -46,4 +58,8 @@ Domain glossary for this repo. Use these terms exactly as defined — in code, i
 
 ## Pipeline stages (architecture vocabulary)
 
-**dataset → stats → story**: `build_dataset.py` joins everything into one 542-row artifact (`site/data/lor_dataset.{geojson,csv}`); `compute_stats.py` derives all published numbers and texts (`stats.json`); the static site renders only those artifacts. Heavy per-layer aggregations (`heat_layer.py`, `canopy_layer.py`) are **interim** steps cached in `data/interim/` (committed) from raw downloads in `data/raw/` (gitignored).
+**dataset → stats → story / monitor**: `build_dataset.py` joins everything into one 542-row artifact (`site/data/lor_dataset.{geojson,csv}`); `compute_stats.py` derives all published numbers and texts (`stats.json`); the static site renders only those artifacts. Heavy per-layer aggregations (`heat_layer.py`, `canopy_layer.py`) are **interim** steps cached in `data/interim/` (committed) from raw downloads in `data/raw/` (gitignored). A fourth stage, `compute_monitor.py`, derives `site/data/monitor.json` from the dataset and `stats.json`: per-area ranks and claim sentences, Bezirk scopes and the Hitzeviertel block, each with source keys into one registry. The monitor page (`site/monitor/`) renders only that file and the dataset.
+
+## Design system
+
+**Sonnenstand** — the monitor's design system. `design/tokens.json` is the single source; `design/build_tokens.py` generates `site/design/tokens.css`; `site/design/components.css` holds the `ss-` component classes. Stylesheets use tokens only (test-enforced: no hex literals, no font names). Usage rules live in the design system reference, not in code comments.

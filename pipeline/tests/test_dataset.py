@@ -3,13 +3,18 @@
 These run against the real pipeline output — run pipeline/build_dataset.py
 first. They pin facts observed in the official data (vintage MSS 2025);
 if a source vintage changes, these tests fail loudly, which is intended.
+Small fixture tests cover the join and layer parsing without network.
 """
 
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 
 import pytest
+
+from build_dataset import join_features
+from thermal_layer import parse_thermal
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "site" / "data"
 
@@ -119,6 +124,55 @@ def test_forest_edge_greener_than_dense_center(rows):
     than dense central Stülerstraße."""
     by_name = {r["plr_name"]: r for r in rows}
     assert by_name["Schmöckwitz/Rauchfangswerder"]["canopy_pct"] > 2 * by_name["Stülerstraße"]["canopy_pct"]
+
+
+def test_thermal_class_complete_and_pinned(rows):
+    """Umweltgerechtigkeit 2021/2022, Kernindikator Thermische Belastung:
+    every Planungsraum carries a class, counts pinned to the vintage."""
+    assert Counter(r["thermal_class"] for r in rows) == {
+        "hoch": 170, "mittel": 301, "gering": 71,
+    }
+
+
+SQUARE = {"type": "Polygon", "coordinates": [[
+    [13.40, 52.50], [13.41, 52.50], [13.41, 52.51], [13.40, 52.51], [13.40, 52.50],
+]]}
+
+
+def lor_feature(plr_id):
+    return {"type": "Feature", "geometry": SQUARE, "properties": {
+        "plr_id": plr_id, "plr_name": f"PR {plr_id}", "bzr_name": "BZR",
+        "pgr_name": "PGR", "bez": "01 - Mitte",
+    }}
+
+
+def mss_feature(plr_id):
+    return {"properties": {
+        "plr_id": plr_id, "ew": 1000, "si_n": 2, "si_v": "mittel", "kom": "gültig",
+    }}
+
+
+def test_join_carries_thermal_class_or_none():
+    dataset = join_features(
+        {"features": [lor_feature("01"), lor_feature("02")]},
+        {"features": [mss_feature("01"), mss_feature("02")]},
+        thermal_by_lor={"01": {"thermal_class": "hoch"}},
+    )
+    by_id = {f["properties"]["plr_id"]: f["properties"] for f in dataset["features"]}
+    assert by_id["01"]["thermal_class"] == "hoch"
+    assert by_id["02"]["thermal_class"] is None
+
+
+def test_parse_thermal_skips_feature_without_planungsraum():
+    fc = {"features": [
+        {"properties": {"plr": "01100102", "kategorie": "hoch"}},
+        {"properties": {"plr": None, "kategorie": None}},
+        {"properties": {"plr": "01100101", "kategorie": "mittel"}},
+    ]}
+    assert parse_thermal(fc) == {
+        "01100101": {"thermal_class": "mittel"},
+        "01100102": {"thermal_class": "hoch"},
+    }
 
 
 def test_csv_matches_geojson(rows):
