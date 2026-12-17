@@ -19,11 +19,6 @@ TOKENS_CSS = ROOT / "site" / "design" / "tokens.css"
 STYLESHEETS = [
     ROOT / "site" / "design" / "components.css",
     ROOT / "site" / "monitor" / "monitor.css",
-    ROOT / "site" / "style.css",
-]
-SCRIPTS = [
-    ROOT / "site" / "app.js",
-    ROOT / "site" / "monitor" / "monitor.js",
 ]
 
 COMMENT = re.compile(r"/\*.*?\*/", re.S)
@@ -83,10 +78,3 @@ def test_stylesheet_has_no_raw_colours_or_faces(sheet):
     assert not HEX.findall(text), f"{sheet.name} has hex colours {HEX.findall(text)}"
     faces = {value.strip() for value in FONT.findall(text)} - ALLOWED_FONTS
     assert not faces, f"{sheet.name} names font faces {faces}"
-
-
-@pytest.mark.parametrize("script", SCRIPTS, ids=lambda p: p.name)
-def test_script_has_no_raw_colours(script):
-    # Scripts read colours from the tokens at runtime, never spell them out.
-    found = HEX.findall(script.read_text(encoding="utf-8"))
-    assert not found, f"{script.name} has hex colours {found}"

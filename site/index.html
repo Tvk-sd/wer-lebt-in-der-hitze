@@ -22,80 +22,69 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;700&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link href="design/tokens.css" rel="stylesheet" />
-  <link href="design/components.css" rel="stylesheet" />
   <link href="style.css" rel="stylesheet" />
 </head>
 <body>
 
-  <header class="ss-panel hero">
-    <div class="ss-sky" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero-canvas" aria-hidden="true">
+      <div class="field field-glow"></div>
+      <div class="field field-top"></div>
+      <div class="field field-bottom"></div>
+    </div>
     <div class="hero-content">
-      <p class="kicker t-label">
-        <svg class="ss-mark" viewBox="0 0 22 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <path d="M6 13a5 5 0 0 1 10 0z" fill="currentColor" stroke="none" />
-          <path d="M1 13.25h20M11 6V3.5M14.5 6.9l1.3-2.2M17.1 9.5l2.2-1.3M7.5 6.9 6.2 4.7M4.9 9.5 2.7 8.2" />
-        </svg>
-        Eine Berliner Datengeschichte · Kapitel 1 des Cooling Island Finder
-      </p>
-      <h1 class="t-headline">Wer lebt in der <span class="word-heat">Hitze?</span></h1>
-      <p class="hero-lead t-lead" id="headline">Lade Daten …</p>
-      <p class="hero-sub t-body ss-muted" id="headline-sub"></p>
-      <p class="scroll-hint t-label-sm ss-muted" aria-hidden="true">Scrollen ↓</p>
+      <p class="kicker">Eine Berliner Datengeschichte · Kapitel 1 des Cooling Island Finder</p>
+      <h1>Wer lebt in der <span class="word-heat">Hitze?</span></h1>
+      <p class="hero-lead" id="headline">Lade Daten …</p>
+      <p class="hero-sub" id="headline-sub"></p>
+      <p class="scroll-hint" aria-hidden="true">Scrollen ↓</p>
     </div>
   </header>
 
   <section id="scrolly" aria-label="Datengeschichte">
     <div class="map-stage">
-      <div class="ss-panel map-panel">
-        <div class="map-ui">
-          <div class="layer-toggle" role="group" aria-label="Kartenebene wählen">
-            <button type="button" class="ss-chip t-label-sm" data-layer="status" aria-pressed="false">Sozialstatus</button>
-            <button type="button" class="ss-chip t-label-sm" data-layer="pet" aria-pressed="false">Hitze am Tag</button>
-            <button type="button" class="ss-chip t-label-sm" data-layer="night" aria-pressed="false">Nacht</button>
-            <button type="button" class="ss-chip t-label-sm" data-layer="canopy" aria-pressed="false">Baumkronen</button>
-            <button type="button" class="ss-chip t-label-sm" data-layer="rule30" aria-pressed="false">30-%-Marke</button>
-          </div>
-          <div class="legend" id="legend"></div>
+      <div id="map" aria-label="Interaktive Karte der Berliner Planungsräume"></div>
+      <div class="map-ui">
+        <div class="layer-toggle" role="group" aria-label="Kartenebene wählen">
+          <button data-layer="status">Sozialstatus</button>
+          <button data-layer="pet">Hitze am Tag</button>
+          <button data-layer="night">Nacht</button>
+          <button data-layer="canopy">Baumkronen</button>
+          <button data-layer="rule30">30-%-Marke</button>
         </div>
-        <div id="map" aria-label="Interaktive Karte der Berliner Planungsräume"></div>
+        <div class="legend" id="legend"></div>
       </div>
     </div>
     <div class="blocks" id="blocks"><noscript><p>Diese Datengeschichte benötigt JavaScript. Datensatz und Methodik stehen offen zur Verfügung.</p></noscript></div>
   </section>
 
-  <div class="ss-panel closing">
-    <section id="methodology-chapter" hidden>
-      <details>
-        <summary class="t-title">Zur Methodik &amp; den Quellen</summary>
-        <div id="methodology"></div>
-      </details>
-    </section>
+  <section class="chapter" id="methodology-chapter" hidden>
+    <details>
+      <summary><span class="ch-mark ch-mark-muted">Zur Methodik &amp; den Quellen</span></summary>
+      <div id="methodology"></div>
+    </details>
+  </section>
 
-    <div class="downloads-block">
-      <p class="t-body">
-        <strong>Datensatz herunterladen:</strong>
-        <a href="data/lor_dataset.csv" download>CSV</a> ·
-        <a href="data/lor_dataset.geojson" download>GeoJSON</a>
-        <span class="ss-muted">— ein Datensatz pro Planungsraum, abgeleitet aus den offenen
-        Quellen unten (Datenlizenz Deutschland 2.0).</span>
-      </p>
-      <p class="t-body-sm ss-muted">
-        Eine unabhängige Analyse auf Basis offener Daten des Landes Berlin
-        (Datenlizenz Deutschland 2.0 / DL-DE-Zero). Alle Zahlen auf dieser Seite
-        stammen aus dem veröffentlichten, getesteten Datensatz — keine ist von Hand eingetragen.
-        Quellcode und Datenpipeline:
-        <a href="https://github.com/Tvk-sd/wer-lebt-in-der-hitze">github.com/Tvk-sd/wer-lebt-in-der-hitze</a>.
-      </p>
-    </div>
-  </div>
-
-  <footer class="page-foot ss-on-frame t-label-sm">
-    <p>
+  <footer>
+    <p class="downloads">
+      <strong>Datensatz herunterladen:</strong>
+      <a href="data/lor_dataset.csv" download>CSV</a> ·
+      <a href="data/lor_dataset.geojson" download>GeoJSON</a>
+      <span class="lic">— ein Datensatz pro Planungsraum, abgeleitet aus den offenen
+      Quellen unten (Datenlizenz Deutschland 2.0).</span>
+    </p>
+    <p class="downloads">
       <strong>Jeden Planungsraum einzeln ansehen:</strong>
       <a href="/monitor">Hitzeviertel-Monitor</a>
+    </p>
+    <p>
+      Eine unabhängige Analyse auf Basis offener Daten des Landes Berlin
+      (Datenlizenz Deutschland 2.0 / DL-DE-Zero). Alle Zahlen auf dieser Seite
+      stammen aus dem veröffentlichten, getesteten Datensatz — keine ist von Hand eingetragen.
+      Quellcode und Datenpipeline:
+      <a href="https://github.com/Tvk-sd/wer-lebt-in-der-hitze">github.com/Tvk-sd/wer-lebt-in-der-hitze</a>.
     </p>
   </footer>
 

@@ -24,12 +24,6 @@
   color: var(--ink-muted);
 }
 
-@media (max-width: 640px) {
-  .t-headline {
-    font-size: 40px;
-  }
-}
-
 /* Panel and sky */
 
 .ss-panel {
