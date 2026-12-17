@@ -22,6 +22,7 @@ SRC = {
     "lor": "LOR Planungsräume 01.01.2021 (Geoportal Berlin)",
     "rule": "3-30-300-Regel nach Konijnendijk (2022)",
     "uga": "Umweltgerechtigkeit 2021/2022, Kernindikator Thermische Belastung, Umweltatlas (SenStadt, DL-DE-Zero-2.0)",
+    "kang": "Berliner Klimaanpassungsgesetz (KAnGBln) vom 7. November 2025, GVBl. Berlin 2025 S. 542",
 }
 
 CANOPY_MARK = 30  # the 30 of the 3-30-300 rule: % canopy per Planungsraum

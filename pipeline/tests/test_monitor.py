@@ -13,7 +13,17 @@ from compute_monitor import compute_monitor
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "site" / "data"
 
 AREA_CLAIM_IDS = ["residents-status", "heat-day", "heat-night", "canopy", "hitzeviertel"]
-SCOPE_SOURCES = ["klima", "veg", "mss", "uga", "rule"]
+# Residents come from the MSS; every mean and share is weighted by them.
+STAT_SOURCES = {
+    "lors": ["lor"],
+    "population": ["mss"],
+    "hitzeviertel": ["uga", "kang"],
+    "pet14h_mean": ["klima", "mss"],
+    "t2m04h_mean": ["klima", "mss"],
+    "canopy_pct_mean": ["veg", "mss"],
+    "pop_share_below_mark_pct": ["veg", "mss", "rule"],
+}
+SCOPE_SOURCES = ["lor", "mss", "uga", "kang", "klima", "veg", "rule"]
 
 
 def row(plr_id, bez, ew, status, status_class, pet14h, t2m04h, canopy_pct, thermal):
@@ -88,6 +98,7 @@ def test_bezirk_scope_is_weighted_by_people(mini):
         # A1 (1000 people) is below 30 % canopy
         "pop_share_below_mark_pct": 25.0,
         "sources": SCOPE_SOURCES,
+        "stat_sources": STAT_SOURCES,
     }
 
 
@@ -97,6 +108,7 @@ def test_berlin_scope_reads_stats(mini):
         "pet14h_mean": 36.0, "t2m04h_mean": 17.25, "canopy_pct_mean": 26.88,
         "pop_share_below_mark_pct": 37.5,
         "sources": SCOPE_SOURCES,
+        "stat_sources": STAT_SOURCES,
     }
 
 
@@ -133,7 +145,7 @@ def test_heat_claim_above_below_and_at_mean(mini):
 def test_canopy_status_and_hitzeviertel_claims(mini):
     areas = mini["areas"]
     assert claim_text(areas["A1"], "canopy") == (
-        "Der Baumkronenanteil beträgt 10,0 % (Berliner Mittel 26,9 %). Bis zur 30-%-Marke "
+        "Der Baumkronenanteil beträgt 10,0 % (Berliner Mittel 26,88 %). Bis zur 30-%-Marke "
         "der 3-30-300-Regel fehlen 20,0 Prozentpunkte. Rang 1 von 4, geringster Anteil zuerst."
     )
     assert "Der Planungsraum erreicht die 30-%-Marke der 3-30-300-Regel." in claim_text(
@@ -149,6 +161,40 @@ def test_canopy_status_and_hitzeviertel_claims(mini):
         "Nach dieser Rekonstruktion ist der Planungsraum kein Hitzeviertel. "
         "Die amtliche Liste des Senats ist nicht eingebunden."
     )
+
+
+def test_area_without_residents_reads_naturally():
+    empty = row("B3", "Beta", 0, None, "Planungsraum ohne Zuordnung", 30.0, 15.0, 50.0, "gering")
+    area = compute_monitor(ROWS + [empty], STATS)["areas"]["B3"]
+    assert claim_text(area, "residents-status") == (
+        "PR B3 (Beta) hat keine gemeldeten Einwohner:innen. "
+        "Der Planungsraum trägt keinen Sozialstatus (ohne Zuordnung)."
+    )
+
+
+def test_hitzeviertel_cites_the_law(mini):
+    hv = mini["hitzeviertel"]
+    assert hv["sources"] == ["uga", "kang"]
+    assert all({"uga", "kang"} <= set(c["sources"]) for c in hv["claims"])
+    for area in mini["areas"].values():
+        hv_claim = next(c for c in area["claims"] if c["id"] == "hitzeviertel")
+        assert hv_claim["sources"] == ["uga", "kang"]
+    definition = hv["definition_de"]
+    assert "rekonstruiert, nicht amtlich" in definition
+    assert ("Nach § 2 Nr. 4 KAnGBln sind Hitzeviertel „mindestens die Planungsräume, die "
+            "der Senat mit dem Umweltgerechtigkeitsatlas des Jahres 2021/22 als thermisch "
+            "hoch belastete Planungsräume eingestuft hat“.") in definition
+    assert definition.endswith("Die amtliche Liste des Senats ist nicht eingebunden.")
+
+
+def test_low_status_count_is_flagged_as_approximation(mini):
+    # § 5 Abs. 2 KAnGBln ranks by MSS 2023; the dataset carries MSS 2025.
+    low = next(c for c in mini["hitzeviertel"]["claims"] if c["id"] == "hv-low-status")
+    assert low["text_de"].endswith(
+        "Weil § 5 Abs. 2 KAnGBln nach dem Gesamtindex des MSS 2023 priorisiert und dieser "
+        "Datensatz das MSS 2025 nutzt, ist die Zahl eine Näherung."
+    )
+    assert {"kang", "mss"} <= set(low["sources"])
 
 
 @pytest.fixture(scope="module")
@@ -168,8 +214,8 @@ def dataset_rows():
 def test_every_monitor_claim_is_sourced(monitor, dataset_rows):
     registry = monitor["sources"]
     for key, label in registry.items():
-        assert "SenStadt" in label or "Geoportal" in label or "Konijnendijk" in label, (
-            f"unrecognized source {key}")
+        assert any(provider in label for provider in (
+            "SenStadt", "Geoportal", "Konijnendijk", "GVBl.")), f"unrecognized source {key}"
     hv = monitor["hitzeviertel"]
     sourced = (
         [(f"indicator {i['key']}", i) for i in monitor["indicators"]]
@@ -182,12 +228,31 @@ def test_every_monitor_claim_is_sourced(monitor, dataset_rows):
     for label, item in sourced:
         assert item["sources"], f"{label} has no sources"
         assert all(k in registry for k in item["sources"]), f"unknown source key in {label}"
+    for scope in [monitor["scopes"]["berlin"], *monitor["scopes"]["bezirke"]]:
+        numbers = [k for k, v in scope.items() if isinstance(v, (int, float))]
+        assert sorted(scope["stat_sources"]) == sorted(numbers), scope["name"]
+        for stat, keys in scope["stat_sources"].items():
+            assert keys and all(k in registry for k in keys), f"{scope['name']} {stat}"
     assert set(monitor["areas"]) == {r["plr_id"] for r in dataset_rows}
     assert len(monitor["areas"]) == 542
     for pid, area in monitor["areas"].items():
         assert [c["id"] for c in area["claims"]] == AREA_CLAIM_IDS, pid
-    texts = [hv["definition_de"]] + [c["text_de"] for _, c in sourced if "text_de" in c]
-    for text in texts:
+
+
+def strings(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for value in node.values():
+            yield from strings(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from strings(value)
+
+
+def test_no_long_dash_in_any_monitor_text(monitor):
+    """The page prints these strings verbatim: claims, labels, sources, licence."""
+    for text in strings(monitor):
         assert "—" not in text and "–" not in text, f"long dash in: {text}"
 
 
