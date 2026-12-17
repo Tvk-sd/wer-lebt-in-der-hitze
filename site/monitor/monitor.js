@@ -134,15 +134,21 @@ function gauge(key, v, ref, label) {
   });
 }
 
-function stat(label, sub, value, sources, gaugeEl) {
-  return h("div", { class: "mon-stat" },
-    h("div", { class: "ss-stat" },
-      h("div", { class: "ss-stat-body" },
-        h("p", { class: "t-label" }, label),
-        h("p", { class: "t-label-sm ss-muted" }, sub),
-        h("p", { class: "t-value-lg" }, value)),
-      gaugeEl),
-    sourcesToggle(sources));
+function stat(label, sub, value, gaugeEl) {
+  return h("div", { class: "ss-stat mon-stat" },
+    h("div", { class: "ss-stat-body" },
+      h("p", { class: "t-label" }, label),
+      h("p", { class: "t-label-sm ss-muted" }, sub),
+      h("p", { class: "t-value-lg" }, value)),
+    gaugeEl);
+}
+
+/* One disclosure for the whole summary, still one source list per figure. */
+function summarySources(rows) {
+  return h("details", { class: "ss-sources t-label-sm" },
+    h("summary", {}, "Quellen dieser Zahlen"),
+    h("dl", { class: "mon-srclist" },
+      rows.map(([label, keys]) => [h("dt", {}, label), h("dd", {}, cite(keys))])));
 }
 
 function renderSummary() {
@@ -156,28 +162,33 @@ function renderSummary() {
       h("p", { class: "t-label-sm ss-muted" },
         reconstructed() ? "Planungsräume, rekonstruiert, nicht amtlich" : "Planungsräume"),
       h("p", { class: "t-display mon-hero-num" }, fmt(s.hitzeviertel),
-        h("span", { class: "t-value-md ss-muted" }, `von ${fmt(s.lors)}`)),
-      sourcesToggle([...new Set([...src.hitzeviertel, ...src.lors])])),
+        h("span", { class: "t-value-md ss-muted" }, `von ${fmt(s.lors)}`))),
     h("div", { class: "mon-stats" },
       h("p", { class: "t-label-sm ss-muted mon-stats-note" },
         `${s.name}, Mittelwerte nach Einwohner:innen gewichtet`),
-      stat("Einwohner:innen", "Summe der Planungsräume", fmt(s.population), src.population, null),
+      stat("Einwohner:innen", "Summe der Planungsräume", fmt(s.population), null),
       means.map(([key, field]) => stat(IND[key].label_de, IND[key].long_de, fmtInd(key, s[field]),
-        src[field], gauge(key, s[field], null, `Mittel ${IND[key].label_de}`)))),
+        gauge(key, s[field], null, `Mittel ${IND[key].label_de}`)))),
     h("div", { class: "mon-share" },
       h("p", { class: "t-label" },
         `Einwohner:innen in Planungsräumen unter ${fmt(M.canopy_mark)} % Baumkronen`),
       h("div", {
         class: "ss-meter", style: `--value:${s.pop_share_below_mark_pct / 100}`,
         role: "img", "aria-label": `${fmt(s.pop_share_below_mark_pct)} Prozent der Einwohner:innen in ${s.name}`,
-      }, h("span", { class: "t-value-md", "aria-hidden": "true" }, withUnit(fmt(s.pop_share_below_mark_pct), "%"))),
-      sourcesToggle(src.pop_share_below_mark_pct)),
-    h("details", { class: "mon-def" },
+      }, h("span", { class: "t-value-md", "aria-hidden": "true" }, withUnit(fmt(s.pop_share_below_mark_pct), "%")))),
+    h("div", { class: "mon-notes" },
+      summarySources([
+        ["Hitzeviertel und Planungsräume", [...new Set([...src.hitzeviertel, ...src.lors])]],
+        ["Einwohner:innen", src.population],
+        ...means.map(([key, field]) => [IND[key].label_de, src[field]]),
+        [`Unter ${fmt(M.canopy_mark)} % Baumkronen`, src.pop_share_below_mark_pct],
+      ]),
+      h("details", { class: "mon-def" },
       h("summary", { class: "t-label" }, "Was heißt Hitzeviertel hier?"),
       h("div", { class: "mon-claims" },
         h("p", { class: "t-body" }, hv.definition_de), cite(hv.sources),
         h("p", { class: "t-label mon-def-sub" }, "Berlin insgesamt"),
-        hv.claims.map((c) => [h("p", { class: "t-body" }, c.text_de), cite(c.sources)]))));
+        hv.claims.map((c) => [h("p", { class: "t-body" }, c.text_de), cite(c.sources)])))));
 }
 
 /* ---------- table ---------- */
@@ -445,7 +456,7 @@ function indicatorStat(a, ind) {
       h("p", { class: "t-label" }, ind.label_de),
       h("p", { class: "t-value-md" }, value),
       h("p", { class: "t-label-sm ss-muted" }, ranked ? rankText(a, ind.key) : ind.long_de)),
-    gauge(ind.key, a.v[ind.key], ind.berlin_mean, ind.label_de));
+    ranked ? gauge(ind.key, a.v[ind.key], ind.berlin_mean, ind.label_de) : null);
 }
 
 function canopyMeter(a) {

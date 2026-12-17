@@ -77,8 +77,8 @@ html:has(dialog[open]) {
 .mon-summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6) var(--space-7);
-  padding: var(--space-6);
+  gap: var(--space-5) var(--space-7);
+  padding: var(--space-5) var(--space-6);
 }
 
 .mon-hero {
@@ -108,13 +108,33 @@ html:has(dialog[open]) {
 }
 
 .mon-stat {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: var(--space-2);
+  align-items: stretch;
 }
 
-.mon-stat > .ss-stat {
-  align-items: stretch;
+.mon-notes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-6);
+}
+
+.mon-notes > details[open] {
+  flex-basis: 100%;
+}
+
+.mon-srclist {
+  display: grid;
+  gap: var(--space-3);
+  max-inline-size: 65ch;
+  margin: var(--space-3) 0 0;
+}
+
+.mon-srclist dt {
+  color: var(--ink);
+}
+
+.mon-srclist dd {
+  margin: 0;
 }
 
 .mon-stat .ss-stat-body {
@@ -380,7 +400,7 @@ html:has(dialog[open]) {
   }
 
   .mon-share,
-  .mon-def {
+  .mon-notes {
     grid-column: 1 / -1;
   }
 
@@ -406,6 +426,11 @@ html:has(dialog[open]) {
 
   .mon-summary {
     padding: var(--space-5) var(--space-4);
+  }
+
+  .mon-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5) var(--space-4);
   }
 
   .mon-work {

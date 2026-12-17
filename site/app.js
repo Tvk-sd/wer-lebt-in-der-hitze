@@ -193,7 +193,7 @@ function buildBlocks(stats, byId) {
       kicker: "Die Bilanz",
       title: "Die 30-Prozent-Marke",
       html: `<p class="step-big t-display">${fmt(c.pop_share_canopy_30plus_pct)}<span class="t-value-md ss-muted"> %</span></p>
-        <p>der Berliner:innen leben in einem Planungsraum, der die 30-%-Marke erreicht (grün).
+        <p>der Berliner:innen leben in einem Planungsraum, der die 30-%-Marke erreicht (blau).
         Der ganze Rest der Karte: verfehlt.</p>`,
       sources: stats.lead?.sources,
     },
