@@ -1,0 +1,120 @@
+/* Sonnenstand — generated from design/tokens.json by design/build_tokens.py. Do not edit. */
+
+:root {
+  --frame: #222222;
+  --on-frame: #eeeeee;
+  --on-frame-muted: #a9a9a9;
+  --panel: #eeeeee;
+  --panel-raised: #f7f7f6;
+  --line: #d3d4d6;
+  --line-strong: #858585;
+  --ink: #1f1f1f;
+  --ink-muted: #5c5c5c;
+  --scarlet: #d9482b;
+  --coral: #f0714f;
+  --orange: #ff8f3c;
+  --amber: #f3d877;
+  --mauve: #cdb4d6;
+  --lavender: #b4bdf7;
+  --sky: #b7d0ea;
+  --track: #cddbea;
+  --heat-1: #f7dcc4;
+  --heat-2: #f6b78c;
+  --heat-3: #f08a55;
+  --heat-4: #dd5a2e;
+  --heat-5: #b0371a;
+  --canopy-1: #dbe7f3;
+  --canopy-2: #b7d0ea;
+  --canopy-3: #86aede;
+  --canopy-4: #4f83c7;
+  --canopy-5: #2b5a9e;
+  --focus: var(--canopy-5);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --gradient-sky: radial-gradient(ellipse 75% 95% at 45% 105%, #f3d877 0%, #ff8f3c 24%, #f0714f 46%, #cdb4d6 72%, #b7d0ea 100%);
+  --gradient-gauge: linear-gradient(180deg, #d9482b 0%, #f0714f 30%, #cdb4d6 62%, #b7d0ea 100%);
+  --gradient-meter: linear-gradient(90deg, #f3d877 0%, #e6dcc4 45%, #b4bdf7 100%);
+  --font-sans: "Jost", "Century Gothic", "Avenir Next", sans-serif;
+  --font-mono: "Roboto Mono", "DejaVu Sans Mono", Menlo, monospace;
+}
+
+.t-display {
+  font-family: var(--font-sans);
+  font-size: 88px;
+  line-height: 0.95;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.t-value-lg {
+  font-family: var(--font-sans);
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.t-value-md {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.t-title {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.t-body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.t-body-sm {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+.t-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.t-label-sm {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.t-data {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: normal;
+}
