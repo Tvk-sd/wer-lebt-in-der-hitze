@@ -28,6 +28,10 @@
   --canopy-3: #86aede;
   --canopy-4: #4f83c7;
   --canopy-5: #2b5a9e;
+  --status-1: #dedbe8;
+  --status-2: #b4aecb;
+  --status-3: #857ca6;
+  --status-4: #51487a;
   --focus: var(--canopy-5);
   --space-1: 4px;
   --space-2: 8px;
@@ -71,11 +75,27 @@
   letter-spacing: normal;
 }
 
+.t-headline {
+  font-family: var(--font-sans);
+  font-size: 64px;
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
 .t-title {
   font-family: var(--font-sans);
   font-size: 26px;
   line-height: 1.15;
   font-weight: 500;
+  letter-spacing: normal;
+}
+
+.t-lead {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 400;
   letter-spacing: normal;
 }
 
