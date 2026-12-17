@@ -18,6 +18,7 @@ TOKENS = json.loads((ROOT / "design" / "tokens.json").read_text(encoding="utf-8"
 TOKENS_CSS = ROOT / "site" / "design" / "tokens.css"
 STYLESHEETS = [
     ROOT / "site" / "design" / "components.css",
+    ROOT / "site" / "monitor" / "monitor.css",
 ]
 
 COMMENT = re.compile(r"/\*.*?\*/", re.S)

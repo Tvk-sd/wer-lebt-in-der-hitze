@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hitzeviertel-Monitor Berlin</title>
+  <meta name="description" content="Hitze im Modell, Baumkronen und Sozialstatus je Berliner Planungsraum, mit Quellen an jeder Zahl. Unabhängige Analyse, kein Angebot des Landes Berlin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- "../monitor/" resolves the same at /monitor and /monitor/ -->
+  <link href="../design/tokens.css" rel="stylesheet" />
+  <link href="../design/components.css" rel="stylesheet" />
+  <link href="../monitor/monitor.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="page">
+    <main class="ss-panel monitor">
+      <div class="ss-sky" aria-hidden="true"></div>
+
+      <header class="mon-head">
+        <div class="mon-brand">
+          <h1 class="t-label mon-title">
+            <svg class="ss-mark" viewBox="0 0 22 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M6 13a5 5 0 0 1 10 0z" fill="currentColor" stroke="none" />
+              <path d="M1 13.25h20M11 6V3.5M14.5 6.9l1.3-2.2M17.1 9.5l2.2-1.3M7.5 6.9 6.2 4.7M4.9 9.5 2.7 8.2" />
+            </svg>
+            Hitzeviertel-Monitor Berlin
+          </h1>
+          <p class="mon-legend t-label-sm">
+            <span class="ss-key"><span class="ss-dot ss-dot--coral"></span>Hitze im Modell</span>
+            <span class="ss-key"><span class="ss-dot ss-dot--sky"></span>Baumkronen</span>
+          </p>
+          <p class="t-label-sm ss-muted">Hitze, Baumkronen und Sozialstatus je Planungsraum</p>
+        </div>
+        <p class="mon-date">
+          <span class="t-label-sm ss-muted">Datenstand</span>
+          <time class="t-data" id="date"></time>
+        </p>
+      </header>
+
+      <section class="mon-summary" id="summary" aria-label="Zusammenfassung">
+        <p class="t-body" id="status">Lade Daten …</p>
+      </section>
+
+      <section class="mon-work" id="work" aria-label="Planungsräume" hidden>
+        <nav class="ss-tabs t-label" aria-label="Ansicht">
+          <a href="#tabelle" data-view="tabelle">Tabelle</a>
+          <a href="#karte" data-view="karte">Karte</a>
+        </nav>
+        <div class="mon-filters">
+          <label class="ss-field">
+            <span class="t-label">Bezirk</span>
+            <select class="t-body-sm" id="f-bez"><option value="">Alle Bezirke</option></select>
+          </label>
+          <label class="ss-field">
+            <span class="t-label">Planungsraum suchen</span>
+            <input class="t-body-sm" id="f-q" type="search" autocomplete="off" placeholder="Name oder Bezirksregion" />
+          </label>
+          <div class="mon-chips" role="group" aria-label="Eingrenzen" id="chips"></div>
+        </div>
+        <p class="mon-count t-data" id="count" role="status"></p>
+        <div id="view"></div>
+      </section>
+    </main>
+
+    <footer class="mon-foot ss-on-frame t-label-sm">
+      <p>Unabhängige Analyse, kein Angebot des Landes Berlin</p>
+      <p id="foot-data"></p>
+      <p><a href="../">Zur Datengeschichte: Wer lebt in der Hitze?</a></p>
+    </footer>
+  </div>
+
+  <dialog class="ss-sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+  <dialog class="ss-dialog mon-brief" id="brief" aria-labelledby="brief-title"></dialog>
+  <div class="ss-tooltip" id="tip" hidden></div>
+
+  <script src="../monitor/monitor.js" defer></script>
+</body>
+</html>
