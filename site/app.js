@@ -8,43 +8,56 @@ function fmt(n) {
   return n.toLocaleString("de-DE");
 }
 
-/* ——— map paint per layer ——— */
+/* ——— map layers ———
+   Colours are Sonnenstand tokens, read from design/tokens.css at runtime.
+   A ramp layer interpolates its five tokens over five stops and labels the
+   first, middle and last; a class layer gives each case one token, the last
+   entry being the fallback. Map paint and legend come from the same entry. */
 
-const LAYER_PAINT = {
-  status: [
-    "case",
-    ["==", ["get", "mss_status_index"], 1], "#eef0ef",
-    ["==", ["get", "mss_status_index"], 2], "#b9c4cf",
-    ["==", ["get", "mss_status_index"], 3], "#7d92ab",
-    ["==", ["get", "mss_status_index"], 4], "#3c5475",
-    "#d9d2c2",
-  ],
-  pet: [
-    "interpolate", ["linear"], ["coalesce", ["get", "pet14h"], 27],
-    27, "#f7e8b4", 34, "#e4572e", 40, "#8c1d18",
-  ],
-  night: [
-    "interpolate", ["linear"], ["coalesce", ["get", "t2m04h"], 15.5],
-    15.5, "#f4ecd7", 17.5, "#d98c3f", 19.5, "#5e2a18",
-  ],
-  canopy: [
-    "interpolate", ["linear"], ["coalesce", ["get", "canopy_pct"], 0],
-    0, "#f1ead3", 30, "#6fa07c", 75, "#1c4734",
-  ],
-  rule30: [
-    "case",
-    [">=", ["coalesce", ["get", "canopy_pct"], 0], 30], "#2f6b4f",
-    "#e8b49a",
-  ],
+const LAYERS = {
+  status: {
+    title: "Sozialstatus (MSS 2025)",
+    classes: [
+      [["==", ["get", "mss_status_index"], 1], "status-1", "hoch"],
+      [["==", ["get", "mss_status_index"], 2], "status-2", "mittel"],
+      [["==", ["get", "mss_status_index"], 3], "status-3", "niedrig"],
+      [["==", ["get", "mss_status_index"], 4], "status-4", "sehr niedrig"],
+      [null, "panel-raised", "ohne Zuordnung"],
+    ],
+  },
+  pet: { title: "Gefühlte Temperatur 14 Uhr (PET)", field: "pet14h", ramp: "heat", stops: [27, 30.5, 34, 37, 40], unit: " °C" },
+  night: { title: "Lufttemperatur 4 Uhr", field: "t2m04h", ramp: "heat", stops: [15.5, 16.5, 17.5, 18.5, 19.5], unit: " °C" },
+  canopy: { title: "Baumkronenanteil (ab 4 m)", field: "canopy_pct", ramp: "canopy", stops: [0, 15, 30, 52.5, 75], unit: " %" },
+  rule30: {
+    title: "Die 30-%-Marke (3-30-300)",
+    classes: [
+      [[">=", ["coalesce", ["get", "canopy_pct"], 0], 30], "canopy-4", "erreicht"],
+      [null, "heat-4", "verfehlt"],
+    ],
+  },
 };
 
-const LEGENDS = {
-  status: { title: "Sozialstatus (MSS 2025)", items: [["#eef0ef", "hoch"], ["#b9c4cf", "mittel"], ["#7d92ab", "niedrig"], ["#3c5475", "sehr niedrig"], ["#d9d2c2", "ohne Zuordnung"]] },
-  pet: { title: "Gefühlte Temperatur 14 Uhr (PET)", items: [["#f7e8b4", "27 °C"], ["#e4572e", "34 °C"], ["#8c1d18", "40 °C"]] },
-  night: { title: "Lufttemperatur 4 Uhr", items: [["#f4ecd7", "15,5 °C"], ["#d98c3f", "17,5 °C"], ["#5e2a18", "19,5 °C"]] },
-  canopy: { title: "Baumkronenanteil (ab 4 m)", items: [["#f1ead3", "0 %"], ["#6fa07c", "30 %"], ["#1c4734", "75 %"]] },
-  rule30: { title: "Die 30-%-Marke (3-30-300)", items: [["#2f6b4f", "erreicht"], ["#e8b49a", "verfehlt"]] },
-};
+function token(name) {
+  const value = getComputedStyle(document.documentElement).getPropertyValue(`--${name}`).trim();
+  if (!value) throw new Error(`Sonnenstand token --${name} is missing`);
+  return value;
+}
+
+function layerPaint(layer) {
+  const spec = LAYERS[layer];
+  if (spec.classes) {
+    const fallback = spec.classes.at(-1)[1];
+    return ["case", ...spec.classes.slice(0, -1).flatMap(([test, name]) => [test, token(name)]), token(fallback)];
+  }
+  return ["interpolate", ["linear"], ["coalesce", ["get", spec.field], spec.stops[0]],
+    ...spec.stops.flatMap((stop, i) => [stop, token(`${spec.ramp}-${i + 1}`)])];
+}
+
+function legendKeys(layer) {
+  const spec = LAYERS[layer];
+  if (spec.classes) return spec.classes.map(([, name, label]) => [name, label]);
+  return [0, 2, 4].map((i) => [`${spec.ramp}-${i + 1}`, `${fmt(spec.stops[i])}${spec.unit}`]);
+}
 
 /* ——— narrative blocks (prose panels + map beats), built from stats ——— */
 
@@ -60,7 +73,7 @@ function buildBlocks(stats, byId) {
     // ——— Lede (prose) ———
     {
       kind: "prose",
-      html: `<p class="dropcap">An einem heißen Nachmittag liegen zwischen zwei Berliner
+      html: `<p class="t-lead">An einem heißen Nachmittag liegen zwischen zwei Berliner
         Adressen mehr als dreizehn Grad.</p>
         <p>Am <strong>Alten Schlachthof</strong> in Pankow, einem dicht bebauten Quartier,
         errechnet das Klimamodell des Senats für 14 Uhr eine gefühlte Temperatur von
@@ -81,7 +94,7 @@ function buildBlocks(stats, byId) {
     // ——— Kartenszene I: Ein Sommertag ———
     {
       kind: "beat", layer: "pet", target: "city",
-      kicker: "Ein Sommertag im Modell", tone: "",
+      kicker: "Ein Sommertag im Modell",
       title: "So heiß ist Berlin gebaut",
       html: `<p>Kein gemessener Tag, kein Durchschnitt vergangener Sommer: Ein Klimamodell
         legt für die ganze Stadt <strong>dieselbe</strong> Wetterlage an — einen wolkenlosen,
@@ -94,18 +107,18 @@ function buildBlocks(stats, byId) {
     },
     {
       kind: "beat", layer: "pet", target: ex.pet_max.plr_id,
-      kicker: "Ein Sommertag im Modell", tone: "",
+      kicker: "Ein Sommertag im Modell",
       title: `Am heißesten: ${ex.pet_max.plr_name}`,
-      html: `<p class="step-big">${fmt(ex.pet_max.value)} °C</p>
+      html: `<p class="step-big t-display">${fmt(ex.pet_max.value)}<span class="t-value-md ss-muted"> °C</span></p>
         <p>gefühlte Temperatur erreicht ${place(ex.pet_max)} um 14 Uhr —
         der heißeste Planungsraum der Stadt.</p>`,
       sources: srcFind("heat-range"),
     },
     {
       kind: "beat", layer: "pet", target: ex.pet_min.plr_id,
-      kicker: "Ein Sommertag im Modell", tone: "",
+      kicker: "Ein Sommertag im Modell",
       title: `Am kühlsten: ${ex.pet_min.plr_name}`,
-      html: `<p class="step-big green">${fmt(ex.pet_min.value)} °C</p>
+      html: `<p class="step-big t-display">${fmt(ex.pet_min.value)}<span class="t-value-md ss-muted"> °C</span></p>
         <p>misst das Modell in ${place(ex.pet_min)} — gut
         ${fmt(Math.round(ex.pet_max.value - ex.pet_min.value))} Grad weniger, am selben Tag.
         Was macht den Unterschied?</p>`,
@@ -115,7 +128,7 @@ function buildBlocks(stats, byId) {
     // ——— Der zentrale Befund (prose) ———
     {
       kind: "prose",
-      html: `<p class="lead-in">Der zentrale Befund</p>
+      html: `<p class="lead-in t-label">Der zentrale Befund</p>
         <p>Nur <strong>${fmt(c.pop_share_canopy_30plus_pct)} Prozent</strong> der Berlinerinnen
         und Berliner — rund ${fmt(c.pop_in_lor_canopy_30plus)} Menschen — leben in einem
         Planungsraum, der die Marke von 30 Prozent Baumkronen erreicht. Vier von fünf liegen
@@ -133,7 +146,7 @@ function buildBlocks(stats, byId) {
     // ——— Kartenszene II: Bäume kühlen ———
     {
       kind: "beat", layer: "canopy", target: "city",
-      kicker: "Bäume kühlen", tone: "green",
+      kicker: "Bäume kühlen",
       title: "Die Antwort steht am Straßenrand",
       html: `<p>Gleiche Karte, neue Ebene: der Baumkronenanteil. Über alle
         ${fmt(stats.total_lors)} Planungsräume korreliert das Kronendach stark negativ mit der
@@ -144,9 +157,9 @@ function buildBlocks(stats, byId) {
     },
     {
       kind: "beat", layer: "canopy", target: ex.canopy_max.plr_id,
-      kicker: "Bäume kühlen", tone: "green",
+      kicker: "Bäume kühlen",
       title: `${ex.canopy_max.plr_name}: unterm Kronendach`,
-      html: `<p class="step-big green">${fmt(ex.canopy_max.value)} %</p>
+      html: `<p class="step-big t-display">${fmt(ex.canopy_max.value)}<span class="t-value-md ss-muted"> %</span></p>
         <p>von ${place(ex.canopy_max)} liegen unter Baumkronen — derselbe Ort, an dem die
         Tageskarte ihren kühlsten Wert zeigt. Das Schlusslicht beim Grün ist
         ${place(ex.canopy_min)} mit ${fmt(ex.canopy_min.value)} %.</p>`,
@@ -156,7 +169,7 @@ function buildBlocks(stats, byId) {
     // ——— Ungleich verteilt (prose + bars) ———
     {
       kind: "prose",
-      html: `<p class="lead-in">Ungleich verteilt</p>
+      html: `<p class="lead-in t-label">Ungleich verteilt</p>
         <p>Die Hitze selbst trifft die Stadt ziemlich gleichmäßig. Teilt man Berlin nach dem
         Monitoring Soziale Stadtentwicklung des Senats in vier Sozialstatus-Klassen, liegen
         zwischen ihnen am Tag im Schnitt nur ${fmt(h.pet14h_gap_lowest_vs_highest_status)} Grad,
@@ -168,7 +181,7 @@ function buildBlocks(stats, byId) {
         Gefälle von arm zu reich — aber die Richtung ist eindeutig: Wo mehr Geld ist, ist mehr
         Schatten.</p>
         <div class="bars bars-green" role="img" aria-label="Baumkronenanteil nach Sozialstatus"></div>
-        <p class="pull">Die Hitze ist geteilt — der Schutz davor nicht. Und anders als die
+        <p class="t-lead">Die Hitze ist geteilt — der Schutz davor nicht. Und anders als die
         Temperatur lässt sich der Schatten verändern.</p>`,
       chart: { metric: "canopy_pct_mean", unit: " %", green: true },
       sources: srcFind("canopy-status-gap"),
@@ -177,10 +190,10 @@ function buildBlocks(stats, byId) {
     // ——— Kartenszene III: Die 30-Prozent-Marke ———
     {
       kind: "beat", layer: "rule30", target: "city",
-      kicker: "Die Bilanz", tone: "green",
+      kicker: "Die Bilanz",
       title: "Die 30-Prozent-Marke",
-      html: `<p class="step-big">${fmt(c.pop_share_canopy_30plus_pct)} %</p>
-        <p>der Berliner:innen leben in einem Planungsraum, der die 30-%-Marke erreicht (grün).
+      html: `<p class="step-big t-display">${fmt(c.pop_share_canopy_30plus_pct)}<span class="t-value-md ss-muted"> %</span></p>
+        <p>der Berliner:innen leben in einem Planungsraum, der die 30-%-Marke erreicht (blau).
         Der ganze Rest der Karte: verfehlt.</p>`,
       sources: stats.lead?.sources,
     },
@@ -188,7 +201,7 @@ function buildBlocks(stats, byId) {
     // ——— Ausblick (prose) ———
     {
       kind: "prose", final: true,
-      html: `<p class="lead-in">Wohin mit 1.000 kühlen Inseln?</p>
+      html: `<p class="lead-in t-label">Wohin mit 1.000 kühlen Inseln?</p>
         <p>Berlin hat sich mit dem BaumEntscheid verpflichtet, hunderttausende Bäume zu pflanzen
         und 1.000 „kühle Inseln" zu schaffen. Diese Analyse zeigt, <em>dass</em> Baumkronen am
         Tag kühlen und <em>wem</em> sie heute fehlen. Sie zeigt nicht, <em>wohin</em> die
@@ -196,7 +209,7 @@ function buildBlocks(stats, byId) {
         Planungsraum-Mittelwerte, Block für Block.</p>
         <p class="teaser">Genau diese Frage soll Kapitel 2 dieser Serie beantworten: der
         <strong>Cooling Island Finder</strong> — eine blockgenaue Priorisierung von Pflanzorten
-        nach Hitze, Kronenlücke und sozialer Lage. <span class="wip">In Arbeit.</span></p>`,
+        nach Hitze, Kronenlücke und sozialer Lage. <span class="t-label-sm">In Arbeit.</span></p>`,
     },
   ];
 }
@@ -206,7 +219,7 @@ function buildBlocks(stats, byId) {
 function sourcesLine(item) {
   if (!item?.sources?.length) return null;
   const small = document.createElement("small");
-  small.className = "source-line";
+  small.className = "source-line ss-cite t-label-sm";
   small.textContent = "Quellen: " + item.sources.join(" · ");
   return small;
 }
@@ -222,9 +235,9 @@ function buildBars(container, stats, { metric, unit, green }) {
     row.className = "bar-row";
     const pct = ((g[metric] - floor) / (max - floor)) * 100;
     row.innerHTML =
-      `<span class="bar-label">Status ${g.class}</span>` +
-      `<span class="bar" style="width:${pct}%"></span>` +
-      `<span class="bar-value">${fmt(g[metric])}${unit}</span>`;
+      `<span class="bar-label t-body-sm">Status ${g.class}</span>` +
+      `<span class="bar" style="--value:${pct / 100}"></span>` +
+      `<span class="bar-value t-data">${fmt(g[metric])}${unit}</span>`;
     container.appendChild(row);
   }
 }
@@ -239,10 +252,10 @@ function renderBlocks(stats, propsById) {
     block.dataset.index = i;
 
     const card = document.createElement(spec.kind === "prose" ? "div" : "article");
-    card.className = spec.kind === "prose" ? "prose-panel" : "step-card";
+    card.className = spec.kind === "prose" ? "prose-panel ss-panel t-body" : "step-card t-body";
     card.innerHTML =
-      (spec.kicker ? `<p class="step-kicker ${spec.tone || ""}">${spec.kicker}</p>` : "") +
-      (spec.title ? `<h2>${spec.title}</h2>` : "") + spec.html;
+      (spec.kicker ? `<p class="step-kicker t-label ss-muted">${spec.kicker}</p>` : "") +
+      (spec.title ? `<h2 class="t-title">${spec.title}</h2>` : "") + spec.html;
     if (spec.chart) {
       buildBars(card.querySelector(".bars"), stats, spec.chart);
     }
@@ -262,8 +275,10 @@ function renderMethodology(stats) {
       const block = document.createElement("div");
       block.className = "method-item";
       const h3 = document.createElement("h3");
+      h3.className = "t-label";
       h3.textContent = item.title;
       const p = document.createElement("p");
+      p.className = "t-body";
       p.textContent = item.text_de;
       block.append(h3, p);
       const src = sourcesLine(item);
@@ -274,11 +289,13 @@ function renderMethodology(stats) {
 }
 
 function setLegend(layer) {
-  const spec = LEGENDS[layer];
   const el = document.getElementById("legend");
-  el.innerHTML = `<strong>${spec.title}</strong>` + spec.items
-    .map(([color, label]) => `<span><i style="background:${color}"></i>${label}</span>`)
-    .join("");
+  el.innerHTML = `<p class="t-label">${LAYERS[layer].title}</p><ul class="legend-keys">` + legendKeys(layer)
+    .map(([name, label]) => {
+      const ground = name === "panel-raised" ? " is-out" : "";
+      return `<li class="ss-key t-label-sm"><span class="legend-swatch${ground}" style="background:${token(name)}"></span>${label}</li>`;
+    })
+    .join("") + "</ul>";
 }
 
 /* ——— geometry helpers ——— */
@@ -342,7 +359,7 @@ async function init() {
     style: {
       version: 8,
       sources: {},
-      layers: [{ id: "bg", type: "background", paint: { "background-color": "#eee4cd" } }],
+      layers: [{ id: "bg", type: "background", paint: { "background-color": token("panel") } }],
     },
     bounds: cityBounds,
     fitBoundsOptions: { padding: 30 },
@@ -363,19 +380,19 @@ async function init() {
     map.addLayer({
       id: "lor-fill", type: "fill", source: "lor",
       paint: {
-        "fill-color": LAYER_PAINT.pet,
+        "fill-color": layerPaint("pet"),
         "fill-color-transition": { duration: REDUCED ? 0 : 600 },
         "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0.92],
       },
     });
     map.addLayer({
       id: "lor-line", type: "line", source: "lor",
-      paint: { "line-color": "#f6efe1", "line-width": 0.4 },
+      paint: { "line-color": token("panel"), "line-width": 0.4 },
     });
     map.addLayer({
       id: "lor-highlight", type: "line", source: "lor",
       filter: ["==", ["get", "plr_id"], ""],
-      paint: { "line-color": "#231a10", "line-width": 2.4 },
+      paint: { "line-color": token("ink"), "line-width": 2.4 },
     });
 
     setLegend("pet");
@@ -389,8 +406,8 @@ async function init() {
       `PET 14 Uhr: ${fmt(p.pet14h)} °C · Nachts: ${fmt(p.t2m04h)} °C<br>` +
       `Baumkronen: ${fmt(p.canopy_pct)} %`;
 
-    const hoverPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false });
-    const clickPopup = new maplibregl.Popup({ closeButton: true, closeOnClick: true });
+    const hoverPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: "t-body-sm" });
+    const clickPopup = new maplibregl.Popup({ closeButton: true, closeOnClick: true, className: "t-body-sm" });
     let hoveredId = null;
 
     map.on("mousemove", "lor-fill", (e) => {
@@ -432,7 +449,7 @@ async function init() {
   });
 
   function applyState(spec) {
-    map.setPaintProperty("lor-fill", "fill-color", LAYER_PAINT[spec.layer]);
+    map.setPaintProperty("lor-fill", "fill-color", layerPaint(spec.layer));
     setLegend(spec.layer);
     syncToggle(spec.layer);
     if (spec.target === "city") {
@@ -446,13 +463,13 @@ async function init() {
 
   function syncToggle(layer) {
     document.querySelectorAll(".layer-toggle button").forEach((b) =>
-      b.classList.toggle("active", b.dataset.layer === layer)
+      b.setAttribute("aria-pressed", String(b.dataset.layer === layer))
     );
   }
 
   document.querySelectorAll(".layer-toggle button").forEach((btn) => {
     btn.addEventListener("click", () => {
-      map.setPaintProperty("lor-fill", "fill-color", LAYER_PAINT[btn.dataset.layer]);
+      map.setPaintProperty("lor-fill", "fill-color", layerPaint(btn.dataset.layer));
       setLegend(btn.dataset.layer);
       syncToggle(btn.dataset.layer);
     });
