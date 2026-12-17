@@ -24,7 +24,7 @@
   --heat-4: #dd5a2e;
   --heat-5: #b0371a;
   --canopy-1: #dbe7f3;
-  --canopy-2: #b7d0ea;
+  --canopy-2: var(--sky);
   --canopy-3: #86aede;
   --canopy-4: #4f83c7;
   --canopy-5: #2b5a9e;
@@ -42,7 +42,7 @@
   --radius-pill: 999px;
   --gradient-sky: radial-gradient(ellipse 75% 95% at 45% 105%, #f3d877 0%, #ff8f3c 24%, #f0714f 46%, #cdb4d6 72%, #b7d0ea 100%);
   --gradient-gauge: linear-gradient(180deg, #d9482b 0%, #f0714f 30%, #cdb4d6 62%, #b7d0ea 100%);
-  --gradient-meter: linear-gradient(90deg, #f3d877 0%, #e6dcc4 45%, #b4bdf7 100%);
+  --gradient-meter: linear-gradient(90deg, #f3d877 0%, #b4bdf7 100%);
   --font-sans: "Jost", "Century Gothic", "Avenir Next", sans-serif;
   --font-mono: "Roboto Mono", "DejaVu Sans Mono", Menlo, monospace;
 }

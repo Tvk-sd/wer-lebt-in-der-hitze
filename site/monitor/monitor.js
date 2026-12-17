@@ -511,7 +511,7 @@ function briefText(a) {
   const hv = M.hitzeviertel;
   return [
     `Kurzbericht: ${a.name} (${a.bez})`,
-    `Datenstand ${fmtDate(M.meta.generated)}`,
+    `Auswertung vom ${fmtDate(M.meta.generated)}`,
     "",
     ...a.claims.flatMap((c) => [c.text_de, citeText(c.sources), ""]),
     "Hitzeviertel",
@@ -556,7 +556,7 @@ function openBrief() {
       done),
     h("p", { class: "t-label-sm ss-muted" }, "Kurzbericht"),
     h("h2", { class: "t-title", id: "brief-title" }, a.name),
-    h("p", { class: "t-body-sm ss-muted" }, `Planungsraum in ${a.bez}, Datenstand ${fmtDate(M.meta.generated)}`),
+    h("p", { class: "t-body-sm ss-muted" }, `Planungsraum in ${a.bez}, Auswertung vom ${fmtDate(M.meta.generated)}`),
     flag(a),
     claimList(a),
     h("h3", { class: "t-label" }, "Hitzeviertel"),
@@ -631,7 +631,7 @@ async function start() {
   }
   $("date").textContent = fmtDate(M.meta.generated);
   $("date").setAttribute("datetime", M.meta.generated);
-  $("foot-data").textContent = `Datenstand ${fmtDate(M.meta.generated)}. Lizenz: ${M.meta.license}`;
+  $("foot-data").textContent = `Auswertung vom ${fmtDate(M.meta.generated)}. Lizenz: ${M.meta.license}`;
   initControls();
   renderSummary();
   $("work").hidden = false;
